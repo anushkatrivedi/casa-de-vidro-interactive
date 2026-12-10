@@ -28,8 +28,8 @@ export const brand = {
   encantoLogo: {
     src: "/images/brand/encanto-homes-logo.png",
     alt: "Encanto Homes",
-    width: 1069,
-    height: 766,
+    width: 600,
+    height: 430,
   },
 };
 
@@ -55,6 +55,22 @@ export const housePlates: Plate[] = [
     label: "The Mansion - An Origami Home",
     caption: "Terracotta holding glass above the garden & the pool",
     ratio: "wide",
+  },
+  {
+    id: "exterior-balcao",
+    src: "/images/exterior/entry-balcao.jpg",
+    alt: "The balcao entry veranda at Casa de Vidro.",
+    label: "The Balcão — Entry",
+    caption: "The arrival veranda.",
+    ratio: "landscape",
+  },
+  {
+    id: "exterior-secondary",
+    src: "/images/exterior/exterior-secondary.jpg",
+    alt: "Secondary exterior view of Casa de Vidro against the greenery.",
+    label: "The Exterior",
+    caption: "Terracotta against the green.",
+    ratio: "landscape",
   },
 ];
 

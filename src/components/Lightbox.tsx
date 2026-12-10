@@ -7,6 +7,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
 import { assetPath, type Plate } from "@/lib/site";
@@ -49,6 +50,14 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
     plates: Plate[];
     index: number;
   } | null>(null);
+  const [dragX, setDragX] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const dragRef = useRef<{
+    x: number;
+    y: number;
+    id: number;
+    active: boolean;
+  } | null>(null);
 
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const prevFocusRef = useRef<HTMLElement | null>(null);
@@ -60,6 +69,9 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
 
   const close = useCallback(() => {
     setState(null);
+    setDragX(0);
+    setDragging(false);
+    dragRef.current = null;
     prevFocusRef.current?.focus();
   }, []);
 
@@ -73,6 +85,43 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
     },
     []
   );
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    dragRef.current = { x: e.clientX, y: e.clientY, id: e.pointerId, active: false };
+  };
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const d = dragRef.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (!d.active) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      if (Math.abs(dy) > Math.abs(dx)) {
+        dragRef.current = null;
+        return;
+      }
+      d.active = true;
+      setDragging(true);
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    }
+    setDragX(dx);
+  };
+
+  const finishDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const d = dragRef.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x;
+    const wasActive = d.active;
+    dragRef.current = null;
+    if (!wasActive) return;
+    setDragging(false);
+    setDragX(0);
+    const threshold = 48;
+    if (dx <= -threshold) go(1);
+    else if (dx >= threshold) go(-1);
+  };
 
   useEffect(() => {
     if (!state) return;
@@ -157,13 +206,24 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
 
           <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-8 sm:px-12">
             <figure
-              className="relative max-h-full w-full"
+              className="relative max-h-full w-full touch-pan-y"
               onClick={(e) => e.stopPropagation()}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={finishDrag}
+              onPointerCancel={finishDrag}
+              style={{
+                transform: dragX ? `translateX(${dragX}px)` : undefined,
+                transition: dragging
+                  ? "none"
+                  : "transform 220ms cubic-bezier(0.25, 1, 0.5, 1)",
+              }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={assetPath(current.src)}
                 alt={current.alt}
+                draggable={false}
                 className="mx-auto max-h-[76vh] w-auto max-w-full object-contain shadow-[0_30px_90px_oklch(0.1_0.02_40_/0.5)]"
               />
               <figcaption className="mt-4 flex flex-wrap items-baseline justify-center gap-x-6 gap-y-1 text-center">
