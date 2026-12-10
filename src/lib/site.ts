@@ -80,7 +80,7 @@ export const poolPlates: Plate[] = [
     src: "/images/pool/pool.jpg",
     alt: "The pool at Casa de Vidro.",
     label: "The Pool",
-    caption: "The pool is the place where your eyes come to rest.",
+    caption: "The pool is the place where your eyes come to rest, the lap pool spans the width of the house.",
     ratio: "landscape",
   },
   {
@@ -90,15 +90,7 @@ export const poolPlates: Plate[] = [
     label: "The Pool — Bar",
     caption: "The pool and the bar come with sunken barstools, the perfect break when you tire from the swim",
     ratio: "landscape",
-  },
-  {
-    id: "pool-view",
-    src: "/images/pool/pool-view.jpg",
-    alt: "The lap pool at Casa de Vidro.",
-    label: "The Pool — Lap Lane",
-    caption: "The lap pool spans the width of the house, making it ideal for a quick workout",
-    ratio: "portrait",
-  },
+  }
 ];
 
 export const centralLivingPlates: Plate[] = [
@@ -213,35 +205,19 @@ export const leisurePlates: Plate[] = [
 
 export const spacePlates: Plate[] = [
   {
-    id: "gf-room",
-    src: "/images/rooms/gf-room.jpg",
-    alt: "The ground-floor bedroom at Casa de Vidro.",
-    label: "Ground Floor Room",
-    caption: "A quiet guest room on the ground floor.",
-    ratio: "landscape",
-  },
-  {
-    id: "gf-room-dresser-study",
-    src: "/images/rooms/gf-room-dresser-study.jpg",
-    alt: "The ground-floor room with a dresser and study.",
-    label: "GF Room — Dresser & Study",
-    caption: "A dressing area and study within the room.",
-    ratio: "landscape",
-  },
-  {
-    id: "gf-bathroom",
-    src: "/images/rooms/gf-bathroom.jpg",
-    alt: "The ground-floor bathroom.",
-    label: "GF Bathroom",
-    caption: "The ground-floor bath.",
-    ratio: "landscape",
-  },
-  {
     id: "first-floor-master",
     src: "/images/rooms/first-floor-master.jpg",
     alt: "The first-floor master bedroom.",
     label: "First Floor Master",
     caption: "The master suite on the first floor.",
+    ratio: "landscape",
+  },
+  {
+    id: "second-floor-master",
+    src: "/images/rooms/second-floor-master.jpg",
+    alt: "The second-floor master bedroom.",
+    label: "Second Floor Master",
+    caption: "The upper master suite.",
     ratio: "landscape",
   },
   {
@@ -253,11 +229,27 @@ export const spacePlates: Plate[] = [
     ratio: "landscape",
   },
   {
+    id: "second-floor-master-bathroom",
+    src: "/images/rooms/second-floor-master-bathroom.jpg",
+    alt: "The second-floor master bathroom.",
+    label: "Second Floor Master Bathroom",
+    caption: "The upper master bath.",
+    ratio: "portrait",
+  },
+  {
     id: "open-shower",
     src: "/images/rooms/open-shower.jpg",
     alt: "The open shower in the master bathroom.",
     label: "Open Shower",
     caption: "An open shower within the master bath.",
+    ratio: "portrait",
+  },
+  {
+    id: "open-jacuzzi",
+    src: "/images/rooms/open-jacuzzi.jpg",
+    alt: "The open jacuzzi at Casa de Vidro.",
+    label: "Open Jacuzzi",
+    caption: "An open jacuzzi on the upper level.",
     ratio: "portrait",
   },
   {
@@ -301,28 +293,28 @@ export const spacePlates: Plate[] = [
     ratio: "landscape",
   },
   {
-    id: "second-floor-master",
-    src: "/images/rooms/second-floor-master.jpg",
-    alt: "The second-floor master bedroom.",
-    label: "Second Floor Master",
-    caption: "The upper master suite.",
+    id: "gf-room",
+    src: "/images/rooms/gf-room.jpg",
+    alt: "The ground-floor bedroom at Casa de Vidro.",
+    label: "Ground Floor Room",
+    caption: "A quiet guest room on the ground floor.",
     ratio: "landscape",
   },
   {
-    id: "second-floor-master-bathroom",
-    src: "/images/rooms/second-floor-master-bathroom.jpg",
-    alt: "The second-floor master bathroom.",
-    label: "Second Floor Master Bathroom",
-    caption: "The upper master bath.",
-    ratio: "portrait",
+    id: "gf-room-dresser-study",
+    src: "/images/rooms/gf-room-dresser-study.jpg",
+    alt: "The ground-floor room with a dresser and study.",
+    label: "GF Room — Dresser & Study",
+    caption: "A dressing area and study within the room.",
+    ratio: "landscape",
   },
   {
-    id: "open-jacuzzi",
-    src: "/images/rooms/open-jacuzzi.jpg",
-    alt: "The open jacuzzi at Casa de Vidro.",
-    label: "Open Jacuzzi",
-    caption: "An open jacuzzi on the upper level.",
-    ratio: "portrait",
+    id: "gf-bathroom",
+    src: "/images/rooms/gf-bathroom.jpg",
+    alt: "The ground-floor bathroom.",
+    label: "GF Bathroom",
+    caption: "The ground-floor bath.",
+    ratio: "landscape",
   },
 ];
 

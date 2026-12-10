@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { assetPath, brand, heroPlate } from "@/lib/site";
 
 function Arrow() {
@@ -25,8 +26,8 @@ export function Hero() {
       id="top"
       className="relative isolate overflow-hidden bg-ink lg:min-h-[105svh]"
     >
-      <Image
-        src={assetPath(heroPlate.src)}
+      <ResponsiveImage
+        src={heroPlate.src}
         alt={heroPlate.alt}
         fill
         priority

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Instrument_Serif, Newsreader, Zen_Old_Mincho } from "next/font/google";
 import "./globals.css";
 import { LightboxProvider } from "@/components/Lightbox";
@@ -35,6 +35,13 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: `${brand.name} — An Architectural Record`,
   description: brand.tagline,
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
 };
 
 export default function RootLayout({

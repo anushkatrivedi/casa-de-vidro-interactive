@@ -10,7 +10,8 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { assetPath, type Plate } from "@/lib/site";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { type Plate } from "@/lib/site";
 
 type LightboxState = {
   open: (plates: Plate[], startIndex: number) => void;
@@ -206,7 +207,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
 
           <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-8 sm:px-12">
             <figure
-              className="relative max-h-full w-full touch-pan-y"
+              className="relative max-h-full w-full touch-pan-y-pinch"
               onClick={(e) => e.stopPropagation()}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
@@ -219,10 +220,10 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
                   : "transform 220ms cubic-bezier(0.25, 1, 0.5, 1)",
               }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={assetPath(current.src)}
+              <ResponsiveImage
+                src={current.src}
                 alt={current.alt}
+                sizes="100vw"
                 draggable={false}
                 className="mx-auto max-h-[76vh] w-auto max-w-full object-contain shadow-[0_30px_90px_oklch(0.1_0.02_40_/0.5)]"
               />

@@ -20,6 +20,9 @@
 # production
 /build
 
+# generated image variants
+/public/images/generated/
+
 # misc
 .DS_Store
 *.pem

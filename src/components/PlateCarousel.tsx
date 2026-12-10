@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   useEffect,
   useRef,
@@ -8,7 +7,8 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { useLightbox } from "@/components/Lightbox";
-import { assetPath, type Plate } from "@/lib/site";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { type Plate } from "@/lib/site";
 
 function Arrow({ dir }: { dir: "prev" | "next" }) {
   return (
@@ -140,7 +140,7 @@ export function PlateCarousel({
       >
         <div className={`relative overflow-hidden bg-ink/5 ${frameClassName}`}>
           <div
-            className="h-full w-full touch-pan-y"
+            className="h-full w-full touch-pan-y-pinch"
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={finishDrag}
@@ -163,8 +163,8 @@ export function PlateCarousel({
               aria-label={`Open ${plate.label}, ${plate.caption ?? ""}, full screen`}
               className="plate-img group relative block h-full w-full cursor-zoom-in"
             >
-              <Image
-                src={assetPath(plate.src)}
+              <ResponsiveImage
+                src={plate.src}
                 alt={plate.alt}
                 fill
                 sizes={sizes}
@@ -220,10 +220,11 @@ export function PlateCarousel({
                     : "border-transparent opacity-60 hover:opacity-100"
                 }`}
               >
-                <Image
-                  src={assetPath(p.src)}
+                <ResponsiveImage
+                  src={p.src}
                   alt=""
                   fill
+                  widths={[160]}
                   sizes="80px"
                   className="object-cover"
                 />

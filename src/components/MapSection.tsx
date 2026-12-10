@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { useLightbox } from "@/components/Lightbox";
-import { assetPath, type Plate } from "@/lib/site";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { type Plate } from "@/lib/site";
 
 const MAP_LABEL = "The setting";
 const MAP_CAPTION = "Siolim, Goa — where the house stands";
@@ -34,8 +34,8 @@ export function MapSection() {
             className="group relative block w-full cursor-zoom-in"
           >
             <div className="relative aspect-[3/2] overflow-hidden">
-              <Image
-                src={assetPath(mapPlate.src)}
+              <ResponsiveImage
+                src={mapPlate.src}
                 alt={mapPlate.alt}
                 fill
                 sizes="(min-width: 1024px) 1120px, 100vw"
