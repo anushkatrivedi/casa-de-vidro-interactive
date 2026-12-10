@@ -11,7 +11,7 @@ export function CentralLiving() {
       <SectionHeader
         numeral="III"
         title="Central Living"
-        note="The six views"
+        note="The heart of the Home"
       />
       <PlateCarousel
         plates={centralLivingPlates}

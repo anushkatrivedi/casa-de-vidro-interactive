@@ -5,7 +5,7 @@ import { spacePlates } from "@/lib/site";
 export function Spaces() {
   return (
     <section id="spaces" className="bg-sand-deep pb-24 pt-16 sm:pt-20">
-      <SectionHeader numeral="VI" title="The Rooms" note="Fourteen views" />
+      <SectionHeader numeral="VI" title="The Rooms" note="Bedrooms that inspire Luxury" />
       <PlateCarousel
         plates={spacePlates}
         ariaLabel="Plate VI — The rooms"
