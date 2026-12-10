@@ -5,7 +5,7 @@ import { housePlates } from "@/lib/site";
 
 export function House() {
   return (
-    <section id="house" className="pb-24 pt-16 sm:pt-20">
+    <section id="house" className="bg-sand-deep pb-24 pt-16 sm:pt-20">
       <SectionHeader
         numeral="II"
         title="The House"
@@ -16,7 +16,7 @@ export function House() {
         <PlateCarousel plates={housePlates} ariaLabel="Plate II — The house" />
       </Reveal>
 
-      <Reveal className="mx-auto mt-14 max-w-[100rem] px-5 pt-1 text-center sm:px-0">
+      <Reveal className="mx-auto mt-14 max-w-[1200px] px-5 pt-1 text-center sm:px-10">
         <p className="text-[clamp(1.1rem,1.8vw,1.35rem)] leading-relaxed text-ink-soft">
           At Casa de Vidro, your home is as expansive as your mind. Origami
           roofs encompass you, yet the inside of the house remains minimal and

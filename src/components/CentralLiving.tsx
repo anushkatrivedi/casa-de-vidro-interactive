@@ -1,0 +1,22 @@
+import { PlateCarousel } from "@/components/PlateCarousel";
+import { SectionHeader } from "@/components/SectionHeader";
+import { centralLivingPlates } from "@/lib/site";
+
+export function CentralLiving() {
+  return (
+    <section
+      id="central-living"
+      className="bg-sand pb-24 pt-16 sm:pt-20"
+    >
+      <SectionHeader
+        numeral="III"
+        title="Central Living"
+        note="The six views"
+      />
+      <PlateCarousel
+        plates={centralLivingPlates}
+        ariaLabel="Plate III — Central living"
+      />
+    </section>
+  );
+}

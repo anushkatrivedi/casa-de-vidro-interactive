@@ -3,15 +3,15 @@ import { record } from "@/lib/site";
 
 export function Record() {
   return (
-    <section id="record" className="pb-24 pt-16 sm:pt-20">
+    <section id="record" className="bg-sand pb-24 pt-16 sm:pt-20">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
         <Reveal>
           <div className="flex flex-col gap-4 border-b border-ink/15 pb-6 pt-4 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="font-display text-[clamp(2.1rem,4vw,3.3rem)] leading-[0.98]">
-              The record
+              Specifications
             </h2>
             <p className="archival text-ink-soft">
-              The figures below are to be confirmed by the owner
+              For detailed specifications, submit your interest below
             </p>
           </div>
         </Reveal>
