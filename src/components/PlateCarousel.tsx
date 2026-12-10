@@ -45,7 +45,7 @@ export function PlateCarousel({
   plates,
   ariaLabel,
   autoPlayMs = 0,
-  frameClassName = "h-[clamp(24rem,68vh,44rem)]",
+  frameClassName = "h-[clamp(28rem,76vh,50rem)]",
   imageClassName = "object-cover",
   sizes = "(min-width: 1024px) 1200px, 100vw",
   showThumbnails = true,
