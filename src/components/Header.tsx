@@ -1,37 +1,40 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
-import { brand, nav } from "@/lib/site";
-
-function Mark() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4">
-      <rect x="4.5" y="4.5" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.1" />
-      <path d="M8.5 12h7M12 8.5v7" stroke="currentColor" strokeWidth="1.1" />
-    </svg>
-  );
-}
+import { assetPath, brand, nav } from "@/lib/site";
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const hero = document.getElementById("top");
+    if (!hero) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(!entry.isIntersecting),
+      { threshold: 0 }
+    );
+    observer.observe(hero);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <header
-      className={`site-header fixed inset-x-0 top-0 z-40 ${scrolled ? "is-scrolled" : ""}`}
+      className={`site-header fixed inset-x-0 top-0 z-40 ${visible ? "is-visible is-scrolled" : "is-hidden"}`}
+      aria-hidden={!visible}
+      inert={!visible}
     >
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-8">
-        <a href="#top" className="group flex items-center gap-2.5">
-          <Mark />
-          <span className="font-brand text-lg leading-none tracking-tight">
-            {brand.name}
-          </span>
+        <a href="#top" className="group flex items-center">
+          <Image
+            src={assetPath(brand.logo.src)}
+            alt={brand.logo.alt}
+            width={brand.logo.width}
+            height={brand.logo.height}
+            priority
+            className="h-10 w-auto sm:h-11"
+          />
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">

@@ -17,7 +17,7 @@ export function Viewing() {
 
         <Reveal delay={140} className="mt-12 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-[26rem] leading-relaxed text-cream/80">
-            This page is a first record. The full dossier — drawings, the site,
+            This page is a showcase for the Mansion. The full dossier — drawings, the site,
             and the house in plan and section — is available on request.
           </p>
           <a

@@ -19,9 +19,28 @@ export const brand = {
     "A glass house wrapped in bright terracotta, lifted into the trees. An architectural statement in the heart of Goa.",
   cta: "Arrange a private viewing",
   email: "private@casadevidro.example",
+  logo: {
+    src: "/images/brand/casa-de-vidro-logo.png",
+    alt: "Casa de Vidro",
+    width: 1862,
+    height: 845,
+  },
+  encantoLogo: {
+    src: "/images/brand/encanto-homes-logo.png",
+    alt: "Encanto Homes",
+    width: 1069,
+    height: 766,
+  },
 };
 
 export const heroLabel = "";
+
+export const heroPlate = {
+  src: "/images/interior/indoor-outdoor.jpg",
+  alt: "Casa de Vidro — the indoor-outdoor living space.",
+  width: 2400,
+  height: 1600,
+};
 
 export const manifesto = {
   line: "Light comes in through every wall. What you see from outside, you see from inside. Surrounded by nature. In the heart of Siolim.",

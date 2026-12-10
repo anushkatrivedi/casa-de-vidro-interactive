@@ -171,7 +171,22 @@ img {
     oklch(0.965 0.0085 55 / 0.92),
     oklch(0.965 0.0085 55 / 0.78)
   );
-  transition: background 300ms var(--ease-out-quart), box-shadow 300ms var(--ease-out-quart);
+  transition:
+    background 300ms var(--ease-out-quart),
+    box-shadow 300ms var(--ease-out-quart),
+    transform 300ms var(--ease-out-quart),
+    opacity 300ms var(--ease-out-quart);
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-header.is-visible {
+  transform: translateY(0);
+  opacity: 1;
 }
 
 .site-header.is-scrolled {

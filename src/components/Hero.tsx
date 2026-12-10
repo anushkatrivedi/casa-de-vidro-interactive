@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { Parallax } from "@/components/Parallax";
 import { Reveal } from "@/components/Reveal";
-import { assetPath, brand, heroLabel } from "@/lib/site";
+import { assetPath, brand, heroPlate } from "@/lib/site";
 
 function Arrow() {
   return (
@@ -24,25 +23,53 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative grid min-h-[100svh] grid-cols-1 lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)]"
+      className="relative isolate overflow-hidden bg-ink lg:min-h-[105svh]"
     >
-      <div className="relative flex flex-col justify-between gap-10 bg-sand px-5 pb-8 pt-28 text-ink sm:px-10 lg:pb-10 lg:pt-32 lg:pr-12">
-        <div>
-          <Reveal delay={140}>
-            <h1 className="font-brand text-[clamp(3.4rem,10vw,7.8rem)] leading-[0.9] tracking-[-0.02em] text-ink">
-              Casa
-              <br />
-              de Vidro
-            </h1>
+      <Image
+        src={assetPath(heroPlate.src)}
+        alt={heroPlate.alt}
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,rgba(20,16,12,0.5),rgba(20,16,12,0.18)_55%,transparent_80%)]"
+      />
+
+      <div className="relative z-10 mx-auto flex min-h-[29rem] w-full max-w-[1400px] flex-col items-center justify-center gap-6 px-5 py-16 text-center text-cream sm:min-h-[38rem] sm:px-10 sm:py-20 lg:h-[100svh] lg:py-24">
+        <div className="flex flex-col items-center gap-4 lg:gap-5">
+          <Reveal delay={80} className="w-[clamp(7rem,16vw,12rem)]">
+            <Image
+              src={assetPath(brand.encantoLogo.src)}
+              alt={brand.encantoLogo.alt}
+              width={brand.encantoLogo.width}
+              height={brand.encantoLogo.height}
+              priority
+              className="h-auto w-full brightness-0 invert drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]"
+            />
           </Reveal>
-          <Reveal delay={300}>
-            <p className="mt-6 max-w-[24rem] text-[clamp(1rem,1.5vw,1.2rem)] leading-relaxed text-ink-soft">
-              {brand.tagline}
-            </p>
+
+          <Reveal
+            delay={140}
+            className="w-[min(70vw,22rem)] lg:w-[min(44vw,33rem)]"
+          >
+            <h1>
+              <span className="sr-only">{brand.name}</span>
+              <Image
+                src={assetPath(brand.logo.src)}
+                alt=""
+                width={brand.logo.width}
+                height={brand.logo.height}
+                priority
+                className="h-auto w-full brightness-0 invert drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)]"
+              />
+            </h1>
           </Reveal>
         </div>
 
-        <Reveal delay={420} className="flex flex-col gap-8">
+        <Reveal delay={420}>
           <a
             href="#viewing"
             className="archival inline-flex w-fit min-h-11 items-center gap-2.5 bg-terracotta-deep px-5 text-sand transition-colors hover:bg-leaf-deep"
@@ -50,30 +77,7 @@ export function Hero() {
             {brand.cta}
             <Arrow />
           </a>
-          <p className="archival text-ink-soft">{heroLabel}</p>
         </Reveal>
-      </div>
-
-      <div className="relative min-h-[42svh] overflow-hidden border-t border-ink/10 lg:min-h-0 lg:border-l lg:border-t-0">
-        <Parallax
-          className="absolute -inset-[12%]"
-          speed={0.14}
-        >
-          <Image
-            src={assetPath("/images/exterior/exterior-hero.jpg")}
-            alt="Casa de Vidro — the exterior, glass volume set in a bright terracotta shell."
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 58vw"
-            className="object-cover object-center"
-          />
-        </Parallax>
-        <span
-          aria-hidden="true"
-          className="absolute right-4 top-4 font-display text-2xl italic text-cream/70 sm:right-6 sm:top-6 sm:text-3xl"
-        >
-          I
-        </span>
       </div>
     </section>
   );
