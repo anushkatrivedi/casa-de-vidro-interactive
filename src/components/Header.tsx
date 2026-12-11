@@ -9,13 +9,14 @@ function MenuIcon() {
     <svg
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className="h-5 w-5"
+      className="h-4 w-4"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth="2"
       strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      <path d="M4 7h16M4 12h16M4 17h16" />
+      <path d="M9 5l7 7-7 7" />
     </svg>
   );
 }
@@ -98,15 +99,31 @@ export function Header() {
         aria-hidden={!visible}
         inert={!visible}
       >
-        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6 xl:px-8">
-          <a href="#top" className="group flex items-center">
+        <div className="relative mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6 xl:px-8">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              className="grid h-11 w-11 place-items-center text-ink transition-colors hover:bg-ink/5 lg:hidden"
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+            >
+              <MenuIcon />
+            </button>
+          </div>
+
+          <a
+            href="#top"
+            className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center"
+          >
             <Image
               src={assetPath(brand.logo.src)}
               alt={brand.logo.alt}
               width={brand.logo.width}
               height={brand.logo.height}
               priority
-              className="h-10 w-auto sm:h-11"
+              className="h-14 w-auto sm:h-11"
             />
           </a>
 
@@ -128,20 +145,10 @@ export function Header() {
           <div className="flex items-center gap-2">
             <a
               href="#viewing"
-              className="archival inline-flex min-h-11 items-center gap-2 bg-terracotta-deep px-4 text-sand transition-colors hover:bg-leaf-deep sm:px-5"
+              className="archival inline-flex min-h-11 items-center gap-2 bg-terracotta-deep px-2 pl-3 pr-3 text-sand transition-colors hover:bg-leaf-deep sm:px-5"
             >
               Viewing
             </a>
-            <button
-              type="button"
-              onClick={() => setMenuOpen(true)}
-              className="grid h-11 w-11 place-items-center border border-ink/15 text-ink transition-colors hover:bg-ink/5 lg:hidden"
-              aria-label="Open menu"
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-            >
-              <MenuIcon />
-            </button>
           </div>
         </div>
       </header>
@@ -172,7 +179,7 @@ export function Header() {
               ref={closeButtonRef}
               type="button"
               onClick={() => setMenuOpen(false)}
-              className="grid h-11 w-11 place-items-center border border-ink/15 text-ink transition-colors hover:bg-ink/5"
+              className="grid h-11 w-11 place-items-center text-ink transition-colors hover:bg-ink/5"
               aria-label="Close menu"
             >
               <CloseIcon />
