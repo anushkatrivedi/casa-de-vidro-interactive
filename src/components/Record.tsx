@@ -3,7 +3,7 @@ import { record } from "@/lib/site";
 
 export function Record() {
   return (
-    <section id="record" className="bg-sand pb-24 pt-16 sm:pt-20">
+    <section id="record" className="scroll-mt-24 bg-sand pb-24 pt-16 sm:pt-20">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
         <Reveal>
           <div className="flex flex-col gap-4 border-b border-ink/15 pb-6 pt-4 sm:flex-row sm:items-end sm:justify-between">

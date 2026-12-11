@@ -5,7 +5,7 @@ import { housePlates } from "@/lib/site";
 
 export function House() {
   return (
-    <section id="house" className="bg-sand-deep pb-24 pt-16 sm:pt-20">
+    <section id="house" className="scroll-mt-24 bg-sand-deep pb-24 pt-16 sm:pt-20">
       <SectionHeader
         numeral="II"
         title="The House"
@@ -13,7 +13,7 @@ export function House() {
       />
 
       <Reveal variant="scale">
-        <PlateCarousel plates={housePlates} ariaLabel="Plate II — The house" />
+        <PlateCarousel plates={housePlates} sectionId="house" ariaLabel="Plate II — The house" />
       </Reveal>
 
       <Reveal className="mx-auto mt-14 max-w-[1200px] px-5 pt-1 text-center sm:px-10">

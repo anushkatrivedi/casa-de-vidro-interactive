@@ -11,10 +11,16 @@ import {
   type ReactNode,
 } from "react";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
-import { type Plate } from "@/lib/site";
+import {
+  type GallerySectionId,
+  getContextAtGlobalIndex,
+  getGlobalIndex,
+  getGlobalPlatesFlat,
+  getMaxGlobalIndex,
+} from "@/lib/site";
 
 type LightboxState = {
-  open: (plates: Plate[], startIndex: number) => void;
+  openFromSection: (sectionId: GallerySectionId, localIndex: number) => void;
 };
 
 const LightboxContext = createContext<LightboxState | null>(null);
@@ -47,10 +53,7 @@ function Arrow({ dir }: { dir: "prev" | "next" }) {
 }
 
 export function LightboxProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<{
-    plates: Plate[];
-    index: number;
-  } | null>(null);
+  const [globalIndex, setGlobalIndex] = useState<number | null>(null);
   const [dragX, setDragX] = useState(0);
   const [dragging, setDragging] = useState(false);
   const dragRef = useRef<{
@@ -63,29 +66,43 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const prevFocusRef = useRef<HTMLElement | null>(null);
 
-  const open = useCallback((plates: Plate[], startIndex: number) => {
-    prevFocusRef.current = document.activeElement as HTMLElement | null;
-    setState({ plates, index: startIndex });
-  }, []);
+  const openFromSection = useCallback(
+    (sectionId: GallerySectionId, localIndex: number) => {
+      prevFocusRef.current = document.activeElement as HTMLElement | null;
+      setGlobalIndex(getGlobalIndex(sectionId, localIndex));
+    },
+    []
+  );
 
   const close = useCallback(() => {
-    setState(null);
+    if (globalIndex === null) return;
+    const max = getMaxGlobalIndex();
+    const destId =
+      globalIndex === max ? "record" : getContextAtGlobalIndex(globalIndex)?.elementId;
+    setGlobalIndex(null);
     setDragX(0);
     setDragging(false);
     dragRef.current = null;
     prevFocusRef.current?.focus();
-  }, []);
-
-  const go = useCallback(
-    (dir: 1 | -1) => {
-      setState((s) => {
-        if (!s) return s;
-        const len = s.plates.length;
-        return { ...s, index: (s.index + dir + len) % len };
+    if (destId) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(destId);
+        if (el) {
+          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        }
       });
-    },
-    []
-  );
+    }
+  }, [globalIndex]);
+
+  const go = useCallback((dir: 1 | -1) => {
+    setGlobalIndex((i) => {
+      if (i === null) return i;
+      const max = getMaxGlobalIndex();
+      if (dir === 1) return i < max ? i + 1 : i;
+      return i > 0 ? i - 1 : i;
+    });
+  }, []);
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -125,7 +142,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    if (!state) return;
+    if (globalIndex === null) return;
     closeButtonRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
@@ -138,18 +155,20 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [state, close, go]);
+  }, [globalIndex, close, go]);
 
-  const current = state?.plates[state.index];
+  const plates = getGlobalPlatesFlat();
+  const maxIndex = getMaxGlobalIndex();
+  const current = globalIndex !== null ? plates[globalIndex] : undefined;
 
   return (
-    <LightboxContext.Provider value={{ open }}>
+    <LightboxContext.Provider value={{ openFromSection }}>
       {children}
-      {state && current && (
+      {globalIndex !== null && current && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`${current.label}, image ${state.index + 1} of ${state.plates.length}`}
+          aria-label={`${current.label}, image ${globalIndex + 1} of ${maxIndex + 1}`}
           className="fixed inset-0 z-50 flex flex-col bg-ink/[0.94]"
           onClick={close}
         >
@@ -157,7 +176,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
             <p className="archival text-sand/70">
               {current.label}
               <span className="ml-3 text-sand/40">
-                {state.index + 1} / {state.plates.length}
+                {globalIndex + 1} / {maxIndex + 1}
               </span>
             </p>
             <div className="flex items-center gap-2">
@@ -168,7 +187,8 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
                   go(-1);
                 }}
                 aria-label="Previous image"
-                className="grid h-11 w-11 place-items-center rounded-full border border-sand/25 text-sand transition hover:border-sand/60 hover:bg-sand/10"
+                disabled={globalIndex <= 0}
+                className="grid h-11 w-11 place-items-center rounded-full border border-sand/25 text-sand transition hover:border-sand/60 hover:bg-sand/10 disabled:opacity-30"
               >
                 <Arrow dir="prev" />
               </button>
@@ -179,7 +199,8 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
                   go(1);
                 }}
                 aria-label="Next image"
-                className="grid h-11 w-11 place-items-center rounded-full border border-sand/25 text-sand transition hover:border-sand/60 hover:bg-sand/10"
+                disabled={globalIndex >= maxIndex}
+                className="grid h-11 w-11 place-items-center rounded-full border border-sand/25 text-sand transition hover:border-sand/60 hover:bg-sand/10 disabled:opacity-30"
               >
                 <Arrow dir="next" />
               </button>

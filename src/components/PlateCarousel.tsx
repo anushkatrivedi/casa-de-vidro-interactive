@@ -8,7 +8,7 @@ import {
 } from "react";
 import { useLightbox } from "@/components/Lightbox";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
-import { type Plate } from "@/lib/site";
+import { type GallerySectionId, type Plate } from "@/lib/site";
 
 function Arrow({ dir }: { dir: "prev" | "next" }) {
   return (
@@ -34,6 +34,7 @@ function Arrow({ dir }: { dir: "prev" | "next" }) {
 type PlateCarouselProps = {
   plates: Plate[];
   ariaLabel: string;
+  sectionId: GallerySectionId;
   autoPlayMs?: number;
   frameClassName?: string;
   imageClassName?: string;
@@ -44,9 +45,10 @@ type PlateCarouselProps = {
 export function PlateCarousel({
   plates,
   ariaLabel,
+  sectionId,
   autoPlayMs = 0,
-  frameClassName = "h-[clamp(28rem,76vh,50rem)]",
-  imageClassName = "object-cover",
+  frameClassName = "h-[clamp(28rem,60vh,50rem)]",
+  imageClassName = "object-contain",
   sizes = "(min-width: 1024px) 1200px, 100vw",
   showThumbnails = true,
 }: PlateCarouselProps) {
@@ -61,7 +63,7 @@ export function PlateCarousel({
     active: boolean;
   } | null>(null);
   const suppressClickRef = useRef(false);
-  const { open } = useLightbox();
+  const { openFromSection } = useLightbox();
 
   const count = plates.length;
   const plate = plates[index];
@@ -150,19 +152,19 @@ export function PlateCarousel({
               transition: dragging ? "none" : "transform 220ms cubic-bezier(0.25, 1, 0.5, 1)",
             }}
           >
-            <button
-              type="button"
-              onClick={() => {
-                if (suppressClickRef.current) {
-                  suppressClickRef.current = false;
-                  return;
-                }
-                if (dragging || Math.abs(dragX) > 4) return;
-                open(plates, index);
-              }}
-              aria-label={`Open ${plate.label}, ${plate.caption ?? ""}, full screen`}
-              className="plate-img group relative block h-full w-full cursor-zoom-in"
-            >
+              <button
+                type="button"
+                onClick={() => {
+                  if (suppressClickRef.current) {
+                    suppressClickRef.current = false;
+                    return;
+                  }
+                  if (dragging || Math.abs(dragX) > 4) return;
+                  openFromSection(sectionId, index);
+                }}
+                aria-label={`Open ${plate.label}, ${plate.caption ?? ""}, full screen`}
+                className="plate-img group relative block h-full w-full cursor-zoom-in"
+              >
               <ResponsiveImage
                 src={plate.src}
                 alt={plate.alt}

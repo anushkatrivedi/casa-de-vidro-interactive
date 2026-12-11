@@ -47,6 +47,15 @@ export const manifesto = {
   author: "An art mansion"
 };
 
+export const mapPlate: Plate = {
+  id: "map",
+  src: "/images/site/map.jpg",
+  alt: "Map showing the setting of Casa de Vidro in Siolim, Goa.",
+  label: "The setting",
+  caption: "Siolim, Goa — where the house stands",
+  ratio: "landscape",
+};
+
 export const housePlates: Plate[] = [
   {
     id: "exterior-2",
@@ -328,6 +337,73 @@ export const record: { term: string; detail: string }[] = [
   { term: "Status", detail: "Ready to Move" },
   { term: "Asking Price", detail: "Price on Request" },
 ];
+
+export type GallerySectionId =
+  | "location"
+  | "house"
+  | "central-living"
+  | "pool"
+  | "leisure"
+  | "spaces";
+
+export type GalleryEntry = {
+  sectionId: GallerySectionId;
+  elementId: string;
+  plates: Plate[];
+};
+
+export const galleryOrder: GalleryEntry[] = [
+  { sectionId: "location", elementId: "location", plates: [mapPlate] },
+  { sectionId: "house", elementId: "house", plates: housePlates },
+  { sectionId: "central-living", elementId: "central-living", plates: centralLivingPlates },
+  { sectionId: "pool", elementId: "pool", plates: poolPlates },
+  { sectionId: "leisure", elementId: "leisure", plates: leisurePlates },
+  { sectionId: "spaces", elementId: "spaces", plates: spacePlates },
+];
+
+export function getGlobalPlatesFlat(): Plate[] {
+  return galleryOrder.flatMap((e) => e.plates);
+}
+
+export function getGlobalIndex(sectionId: GallerySectionId, localIndex: number): number {
+  let offset = 0;
+  for (const entry of galleryOrder) {
+    if (entry.sectionId === sectionId) return offset + localIndex;
+    offset += entry.plates.length;
+  }
+  return 0;
+}
+
+export type GlobalContext = {
+  sectionId: GallerySectionId;
+  elementId: string;
+  localIndexInSection: number;
+  plate: Plate;
+  globalIndex: number;
+};
+
+export function getContextAtGlobalIndex(globalIndex: number): GlobalContext | null {
+  let offset = 0;
+  for (const entry of galleryOrder) {
+    const len = entry.plates.length;
+    if (globalIndex >= offset && globalIndex < offset + len) {
+      const localIndexInSection = globalIndex - offset;
+      return {
+        sectionId: entry.sectionId,
+        elementId: entry.elementId,
+        localIndexInSection,
+        plate: entry.plates[localIndexInSection],
+        globalIndex,
+      };
+    }
+    offset += len;
+  }
+  return null;
+}
+
+export function getMaxGlobalIndex(): number {
+  return getGlobalPlatesFlat().length - 1;
+}
 
 export const nav = [
   { href: "#location", label: "Location" },

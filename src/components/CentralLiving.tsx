@@ -6,7 +6,7 @@ export function CentralLiving() {
   return (
     <section
       id="central-living"
-      className="bg-sand pb-24 pt-16 sm:pt-20"
+      className="scroll-mt-24 bg-sand pb-24 pt-16 sm:pt-20"
     >
       <SectionHeader
         numeral="III"
@@ -15,6 +15,7 @@ export function CentralLiving() {
       />
       <PlateCarousel
         plates={centralLivingPlates}
+        sectionId="central-living"
         ariaLabel="Plate III — Central living"
       />
     </section>
