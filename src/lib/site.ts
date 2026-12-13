@@ -409,9 +409,9 @@ export const nav = [
   { href: "#location", label: "Location" },
   { href: "#house", label: "The House" },
   { href: "#central-living", label: "Central Living" },
-  { href: "#pool", label: "Pool" },
+  { href: "#pool", label: "The Pool" },
   { href: "#leisure", label: "Leisure" },
-  { href: "#spaces", label: "Rooms" },
+  { href: "#spaces", label: "The Rooms" },
   { href: "#record", label: "Specifications" },
   { href: "#viewing", label: "Viewing" },
 ];
