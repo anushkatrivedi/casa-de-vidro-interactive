@@ -24,7 +24,7 @@ export function Record() {
                 className="flex items-baseline justify-between gap-6 border-b border-ink/12 py-4"
               >
                 <dt className="archival text-ink-soft">{row.term}</dt>
-                <dd className="font-display text-[clamp(1.15rem,2vw,1.5rem)] italic text-terracotta-deep">
+                <dd className="font-display text-[clamp(0.9rem,2vw,0.7rem)] italic text-terracotta-deep">
                   {row.detail}
                 </dd>
               </div>
