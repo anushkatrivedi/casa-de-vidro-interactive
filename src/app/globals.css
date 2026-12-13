@@ -18,7 +18,8 @@
   --color-leaf-deep: oklch(0.42 0.07 152);
   --color-sun: oklch(0.87 0.09 78);
 
-  --font-display: var(--font-instrument-serif);
+  --font-garamond: var(--font-garamond-regular);
+  --font-display: var(--font-garamnond);
   --font-brand: var(--font-zen);
   --font-serif: var(--font-newsreader);
   --font-sans: var(--font-archivo);

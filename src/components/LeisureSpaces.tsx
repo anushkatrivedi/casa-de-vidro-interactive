@@ -8,7 +8,7 @@ export function LeisureSpaces() {
     <section id="leisure" className="scroll-mt-24 bg-sand pb-10 pt-16 sm:pt-20">
       <SectionHeader 
       // numeral="V" 
-      title="Leisure Spaces" 
+      title="Gather & Unwind" 
       note="Experience leisure in all it's forms" />
       <Reveal variant="scale">
         <PlateCarousel

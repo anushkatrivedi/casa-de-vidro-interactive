@@ -70,10 +70,10 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={420}>
+        <Reveal delay={420} className="pt-5">
           <a
             href="#viewing"
-            className="archival inline-flex w-fit min-h-11 items-center gap-2.5 bg-terracotta-deep px-5 text-sand transition-colors hover:bg-leaf-deep"
+            className="archival inline-flex w-fit min-h-11 items-center gap-1.5 px-5 text-shadow-[0_2px_3px_rgba(0,0,0,0.5)] text-sand transition-colors hover:bg-leaf-deep"
           >
             {brand.cta}
             <Arrow />
