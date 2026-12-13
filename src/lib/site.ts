@@ -28,8 +28,8 @@ export const brand = {
   encantoLogo: {
     src: "/images/brand/encanto-homes-logo.png",
     alt: "Encanto Homes",
-    width: 600,
-    height: 430,
+    width: 480,
+    height: 344,
   },
 };
 
@@ -43,8 +43,8 @@ export const heroPlate = {
 };
 
 export const manifesto = {
-  line: "A sanctuary of light, open glass, and quiet indulgence. It’s not just a villa; it’s a living, breathing dialogue between bold modern geometry and the rhythm of the landscape.",
-  author: "An art mansion"
+  line: "It’s not just a villa; it’s a living, breathing dialogue between bold modern geometry and the rhythm of the landscape.",
+  author: ""
 };
 
 export const mapPlate: Plate = {
@@ -58,11 +58,19 @@ export const mapPlate: Plate = {
 
 export const housePlates: Plate[] = [
   {
+    id: "exterior-secondary",
+    src: "/images/exterior/exterior-secondary.jpg",
+    alt: "Secondary exterior view of Casa de Vidro against the greenery.",
+    label: "The Exterior",
+    caption: "Expansive glass meets soaring triple-height volumes, drawing coastal light deep inside.",
+    ratio: "landscape",
+  },
+  {
     id: "exterior-2",
     src: "/images/exterior/exterior-wide.jpg",
     alt: "Wide view of the Casa de Vidro exterior showing the terracotta walls and glazing.",
     label: "The Mansion - An Origami Home",
-    caption: "Terracotta holding glass above the garden & the pool",
+    caption: "Bold terracotta columns meet folded origami roof in a home built to make a statement.",
     ratio: "wide",
   },
   {
@@ -70,17 +78,9 @@ export const housePlates: Plate[] = [
     src: "/images/exterior/entry-balcao.jpg",
     alt: "The balcao entry veranda at Casa de Vidro.",
     label: "The Balcão — Entry",
-    caption: "The arrival veranda.",
+    caption: "A modern Goan balcão recessed into the façade, framing a calm pause before stepping inside",
     ratio: "landscape",
-  },
-  {
-    id: "exterior-secondary",
-    src: "/images/exterior/exterior-secondary.jpg",
-    alt: "Secondary exterior view of Casa de Vidro against the greenery.",
-    label: "The Exterior",
-    caption: "Terracotta against the green.",
-    ratio: "landscape",
-  },
+  }
 ];
 
 export const poolPlates: Plate[] = [
@@ -103,12 +103,12 @@ export const poolPlates: Plate[] = [
 ];
 
 export const centralLivingPlates: Plate[] = [
-  {
-    id: "central-indoor-outdoor",
-    src: "/images/central_living/indoor-outdoor.jpg",
-    alt: "The central living space opened to the outdoors at Casa de Vidro.",
+   {
+    id: "central-living",
+    src: "/images/central_living/central-living.jpg",
+    alt: "The central living room at Casa de Vidro.",
     label: "Central Living",
-    caption: "Central living opened to the outdoors.",
+    caption: "The central living pavilion isn’t designed merely as a lounge, but as an open, sunlit sanctuary for slow mornings..",
     ratio: "landscape",
   },
   {
@@ -116,41 +116,41 @@ export const centralLivingPlates: Plate[] = [
     src: "/images/central_living/central-living-pool.jpg",
     alt: "The central living space opening toward the pool.",
     label: "Central Living",
-    caption: "Living, dining, and pool in one plane.",
+    caption: "Opening straight onto the pool, it’s where everything naturally converges at Casa de Vidro.",
     ratio: "landscape",
-  },
-  {
-    id: "central-living",
-    src: "/images/central_living/central-living.jpg",
-    alt: "The central living room at Casa de Vidro.",
-    label: "Central Living",
-    caption: "The heart of the house.",
-    ratio: "landscape",
-  },
-  {
-    id: "central-kitchen",
-    src: "/images/central_living/main-kitchen.jpg",
-    alt: "The main kitchen at Casa de Vidro.",
-    label: "The Kitchen",
-    caption: "The main kitchen, open to the central living space.",
-    ratio: "landscape",
-  },
-  {
-    id: "central-bridge",
-    src: "/images/central_living/bridge.jpg",
-    alt: "The bridge across the central volume.",
-    label: "The Bridge",
-    caption: "The bridge across the volume.",
-    ratio: "portrait",
   },
   {
     id: "central-top-down",
     src: "/images/central_living/top-down.jpg",
     alt: "A top-down view of the central living volume.",
     label: "Central Living",
-    caption: "The central volume from above.",
+    caption: "From the upper bridge, clean geometry and a sweeping cane light reveal the gravitational centre of the home.",
     ratio: "landscape",
   },
+  {
+    id: "central-indoor-outdoor",
+    src: "/images/central_living/indoor-outdoor.jpg",
+    alt: "The central living space opened to the outdoors at Casa de Vidro.",
+    label: "Central Living",
+    caption: "Designed to blur the line between indoors and out.",
+    ratio: "landscape",
+  },
+  // {
+  //   id: "central-kitchen",
+  //   src: "/images/central_living/main-kitchen.jpg",
+  //   alt: "The main kitchen at Casa de Vidro.",
+  //   label: "The Kitchen",
+  //   caption: "The main kitchen, open to the central living space.",
+  //   ratio: "landscape",
+  // },
+  // {
+  //   id: "central-bridge",
+  //   src: "/images/central_living/bridge.jpg",
+  //   alt: "The bridge across the central volume.",
+  //   label: "The Bridge",
+  //   caption: "The bridge across the volume.",
+  //   ratio: "portrait",
+  // },
 ];
 
 export const leisurePlates: Plate[] = [
@@ -407,12 +407,12 @@ export function getMaxGlobalIndex(): number {
 
 export const nav = [
   { href: "#location", label: "Location" },
-  { href: "#house", label: "House" },
+  { href: "#house", label: "The House" },
   { href: "#central-living", label: "Central" },
   { href: "#pool", label: "Pool" },
   { href: "#leisure", label: "Leisure" },
   { href: "#spaces", label: "Rooms" },
-  { href: "#record", label: "Record" },
+  { href: "#record", label: "Specifications" },
   { href: "#viewing", label: "Viewing" },
 ];
 

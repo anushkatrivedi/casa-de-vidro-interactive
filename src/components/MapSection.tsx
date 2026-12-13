@@ -14,8 +14,15 @@ export function MapSection() {
 
   return (
     <section id="location" className="scroll-mt-24 bg-sand pb-24 pt-16 sm:pt-20">
-      <SectionHeader numeral="I" title="The Location" note="Siolim, Goa" />
-
+      <SectionHeader 
+      // numeral="I" 
+      title="The Location" 
+      note="Siolim, Goa" />
+      <Reveal className="mx-auto mt-14 max-w-[1200px] px-5 pt-1 text-center sm:px-4">
+        <p className="text-[clamp(1.1rem,1.8vw,1.35rem)] leading-relaxed text-ink-soft">
+          Nestled in lush Siolim, placing North Goa’s beaches and dining minutes away while keeping the rush at bay.
+        </p>
+      </Reveal>
       <Reveal variant="scale" className="mt-10">
         <figure className="mx-auto max-w-[1200px] px-0 sm:px-10">
           <button

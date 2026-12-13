@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/Reveal";
+import { ViewingForm } from "@/components/ViewingForm";
 import { brand, nav } from "@/lib/site";
 
 export function Viewing() {
@@ -15,18 +16,19 @@ export function Viewing() {
           </h2>
         </Reveal>
 
-        <Reveal delay={140} className="mt-12 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-[26rem] leading-relaxed text-cream/80">
-            This page is a showcase for the Mansion. The full dossier — drawings, the site,
-            and the house in plan and section — is available on request.
-          </p>
-          <a
-            href={`mailto:${brand.email}`}
-            className="link-line inline-flex w-fit items-center gap-3 text-lg font-semibold"
-          >
-            {brand.email}
-          </a>
-        </Reveal>
+        <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:items-start lg:gap-16">
+          <Reveal delay={140}>
+            <p className="max-w-[26rem] leading-relaxed text-cream/80">
+              This page is a showcase for the Mansion. The full dossier — drawings, the site,
+              and the house in plan and section — is available on request.
+            </p>
+            <p className="archival mt-8 text-cream/50">Tell us how to reach you</p>
+          </Reveal>
+
+          <Reveal delay={220}>
+            <ViewingForm />
+          </Reveal>
+        </div>
       </div>
 
       <footer className="border-t border-cream/15">

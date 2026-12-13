@@ -5,7 +5,10 @@ import { poolPlates } from "@/lib/site";
 export function Pool() {
   return (
     <section id="pool" className="scroll-mt-24 bg-sand-deep pb-24 pt-16 sm:pt-20">
-      <SectionHeader numeral="IV" title="The Pool" note="The splash zone" />
+      <SectionHeader 
+      // numeral="IV" 
+      title="The Pool" 
+      note="The splash zone" />
       <PlateCarousel
         plates={poolPlates}
         sectionId="pool"

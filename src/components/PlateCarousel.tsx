@@ -47,7 +47,7 @@ export function PlateCarousel({
   ariaLabel,
   sectionId,
   autoPlayMs = 0,
-  frameClassName = "h-[clamp(28rem,60vh,50rem)]",
+  frameClassName = "h-[clamp(28rem,44vh,20rem)]",
   imageClassName = "object-contain",
   sizes = "(min-width: 1024px) 1200px, 100vw",
   showThumbnails = true,
@@ -134,7 +134,7 @@ export function PlateCarousel({
       aria-label={ariaLabel}
     >
       <div
-        className="mx-auto mt-10 max-w-[1200px] px-0 sm:px-10"
+        className="mx-auto mt-2 max-w-[1200px] px-0 sm:px-10"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}

@@ -9,14 +9,14 @@ export function CentralLiving() {
       className="scroll-mt-24 bg-sand pb-24 pt-16 sm:pt-20"
     >
       <SectionHeader
-        numeral="III"
+        // numeral="III"
         title="Central Living"
         note="The heart of the Home"
       />
       <PlateCarousel
         plates={centralLivingPlates}
         sectionId="central-living"
-        ariaLabel="Plate III — Central living"
+        ariaLabel="A Play of Heights"
       />
     </section>
   );
