@@ -408,7 +408,7 @@ export function getMaxGlobalIndex(): number {
 export const nav = [
   { href: "#location", label: "Location" },
   { href: "#house", label: "The House" },
-  { href: "#central-living", label: "Central" },
+  { href: "#central-living", label: "Central Living" },
   { href: "#pool", label: "Pool" },
   { href: "#leisure", label: "Leisure" },
   { href: "#spaces", label: "Rooms" },
