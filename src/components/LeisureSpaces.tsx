@@ -1,4 +1,5 @@
 import { PlateCarousel } from "@/components/PlateCarousel";
+import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { leisurePlates } from "@/lib/site";
 
@@ -9,11 +10,13 @@ export function LeisureSpaces() {
       // numeral="V" 
       title="Leisure Spaces" 
       note="Experience leisure in all it's forms" />
-      <PlateCarousel
-        plates={leisurePlates}
-        sectionId="leisure"
-        ariaLabel="Plate V — Leisure spaces"
-      />
+      <Reveal variant="scale">
+        <PlateCarousel
+          plates={leisurePlates}
+          sectionId="leisure"
+          ariaLabel="Plate V — Leisure spaces"
+        />
+      </Reveal>
     </section>
   );
 }

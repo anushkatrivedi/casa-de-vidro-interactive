@@ -238,7 +238,7 @@ export function ViewingForm() {
 
         <div className="sm:col-span-2">
           <label htmlFor="viewing-role" className="archival mb-1 block text-cream/70">
-            I am a
+            I am inquiring as a
           </label>
           <div className="relative">
             <select
@@ -255,8 +255,8 @@ export function ViewingForm() {
               <option value="" disabled>
                 Select one
               </option>
-              <option value="broker">Broker / Consultant</option>
-              <option value="client">Direct Client</option>
+              <option value="broker">Channel Partner</option>
+              <option value="client">Client</option>
             </select>
             <svg
               viewBox="0 0 24 24"

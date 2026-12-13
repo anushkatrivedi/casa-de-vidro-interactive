@@ -1,4 +1,5 @@
 import { PlateCarousel } from "@/components/PlateCarousel";
+import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { poolPlates } from "@/lib/site";
 
@@ -9,12 +10,14 @@ export function Pool() {
       // numeral="IV" 
       title="The Pool" 
       note="The splash zone" />
-      <PlateCarousel
-        plates={poolPlates}
-        sectionId="pool"
-        ariaLabel="Plate IV — The pool"
-        autoPlayMs={6000}
-      />
+      <Reveal variant="scale">
+        <PlateCarousel
+          plates={poolPlates}
+          sectionId="pool"
+          ariaLabel="Plate IV — The pool"
+          autoPlayMs={6000}
+        />
+      </Reveal>
     </section>
   );
 }

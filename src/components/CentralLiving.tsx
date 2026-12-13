@@ -1,4 +1,5 @@
 import { PlateCarousel } from "@/components/PlateCarousel";
+import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { centralLivingPlates } from "@/lib/site";
 
@@ -13,11 +14,13 @@ export function CentralLiving() {
         title="Central Living"
         note="The heart of the Home"
       />
-      <PlateCarousel
-        plates={centralLivingPlates}
-        sectionId="central-living"
-        ariaLabel="A Play of Heights"
-      />
+      <Reveal variant="scale">
+        <PlateCarousel
+          plates={centralLivingPlates}
+          sectionId="central-living"
+          ariaLabel="A Play of Heights"
+        />
+      </Reveal>
     </section>
   );
 }

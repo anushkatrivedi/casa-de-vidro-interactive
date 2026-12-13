@@ -140,7 +140,7 @@ export function PlateCarousel({
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
       >
-        <div className={`relative overflow-hidden bg-ink/5 ${frameClassName}`}>
+        <div className={`relative overflow-hidden bg-clay-soft ${frameClassName}`}>
           <div
             className="h-full w-full touch-pan-y-pinch"
             onPointerDown={onPointerDown}

@@ -38,10 +38,15 @@ function CloseIcon() {
 }
 
 export function Header() {
-  const [visible, setVisible] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(true);
+  const [scrollingUp, setScrollingUp] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastScrollY = useRef(0);
+  const scrollDirection = useRef<"up" | "down" | null>(null);
+
+  const visible = !heroVisible && scrollingUp;
 
   useEffect(() => {
     const hero = document.getElementById("top");
@@ -49,14 +54,33 @@ export function Header() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const next = !entry.isIntersecting;
-        setVisible(next);
-        if (!next) setMenuOpen(false);
+        setHeroVisible(entry.isIntersecting);
+        if (entry.isIntersecting) setMenuOpen(false);
       },
       { threshold: 0 }
     );
     observer.observe(hero);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastScrollY.current;
+      if (Math.abs(delta) < 8) return;
+
+      const nextDirection = delta > 0 ? "down" : "up";
+      if (nextDirection !== scrollDirection.current) {
+        scrollDirection.current = nextDirection;
+        setScrollingUp(nextDirection === "up");
+      }
+      lastScrollY.current = y;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -99,8 +123,8 @@ export function Header() {
         aria-hidden={!visible}
         inert={!visible}
       >
-        <div className="relative mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6 xl:px-8">
-          <div className="flex items-center gap-2 sm:gap-3">
+        <div className="relative mx-auto grid h-16 max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 xl:px-8">
+          <div className="col-start-1 flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
@@ -111,25 +135,25 @@ export function Header() {
             >
               <MenuIcon />
             </button>
-          </div>
 
-          <a
-            href="#top"
-            className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center"
-          >
-            <Image
-              src={assetPath(brand.logo.src)}
-              alt={brand.logo.alt}
-              width={brand.logo.width}
-              height={brand.logo.height}
-              priority
-              className="h-14 w-auto sm:h-11"
-            />
-          </a>
+            <a
+              href="#top"
+              className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center lg:static lg:translate-x-0 lg:translate-y-0"
+            >
+              <Image
+                src={assetPath(brand.logo.src)}
+                alt={brand.logo.alt}
+                width={brand.logo.width}
+                height={brand.logo.height}
+                priority
+                className="h-11 w-auto"
+              />
+            </a>
+          </div>
 
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-3 lg:flex xl:gap-7"
+            className="col-start-2 hidden justify-self-center items-center gap-3 lg:flex xl:gap-7"
           >
             {nav.map((item) => (
               <a
@@ -142,10 +166,10 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="col-start-3 flex items-center justify-self-end gap-2">
             <a
               href="#viewing"
-              className="archival inline-flex min-h-11 items-center gap-2 bg-terracotta-deep px-2 pl-3 pr-3 text-sand transition-colors hover:bg-leaf-deep sm:px-5"
+              className="archival inline-flex min-h-11 shrink-0 items-center gap-2 bg-terracotta-deep px-2 text-sand transition-colors hover:bg-leaf-deep sm:px-5"
             >
               Viewing
             </a>

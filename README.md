@@ -25,16 +25,15 @@ The form in the Viewing section writes leads to Supabase and emails a notificati
 ### 1. Create the table
 Run `supabase/migrations/20261213000000_create_viewing_requests.sql` in the Supabase SQL editor (or `supabase db push`). Anonymous visitors can only `insert`; there is no read access.
 
-### 2. Deploy the email function
-```bash
-supabase functions deploy notify-viewing --no-verify-jwt
-supabase secrets set \
-  RESEND_API_KEY=... \
-  RESEND_FROM_EMAIL=... \
-  NOTIFICATION_EMAILS=one@example.com,two@example.com \
-  WEBHOOK_SECRET=...
-```
-(Or set the same secrets in Dashboard → Edge Functions. If you deploy from the Dashboard, turn off “Enforce JWT verification” for this function.)
+### 2. Email function
+The `notify-viewing` Edge Function is already deployed in Supabase and is not tracked in this repo. Set these secrets in Dashboard → Edge Functions → `notify-viewing` → Secrets:
+
+- `RESEND_API_KEY`
+- `RESEND_FROM_EMAIL`
+- `NOTIFICATION_EMAILS`
+- `WEBHOOK_SECRET`
+
+Turn off “Enforce JWT verification” for this function.
 
 ### 3. Add the database webhook
 Dashboard → Database → Webhooks → Create:

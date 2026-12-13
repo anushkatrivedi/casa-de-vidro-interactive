@@ -17,7 +17,7 @@ export function Record() {
         </Reveal>
 
         <Reveal delay={80}>
-          <dl className="mt-8">
+          <dl className="mt-2">
             {record.map((row) => (
               <div
                 key={row.term}
