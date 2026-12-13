@@ -5,10 +5,17 @@ import {
   useRef,
   useState,
   type PointerEvent as ReactPointerEvent,
+  type TransitionEvent as ReactTransitionEvent,
 } from "react";
 import { useLightbox } from "@/components/Lightbox";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { type GallerySectionId, type Plate } from "@/lib/site";
+
+const DRAG_THRESHOLD = 48;
+const SNAP_DURATION = 240;
+const NAV_DURATION = 420;
+const NAV_EASE = "var(--ease-out-quint)";
+const SNAP_EASE = "var(--ease-out-quart)";
 
 function Arrow({ dir }: { dir: "prev" | "next" }) {
   return (
@@ -56,32 +63,89 @@ export function PlateCarousel({
   const [paused, setPaused] = useState(false);
   const [dragX, setDragX] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [slide, setSlide] = useState<"idle" | "prev" | "next">("idle");
+  const [settling, setSettling] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  const [preloadAdjacent, setPreloadAdjacent] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{
     x: number;
     y: number;
     id: number;
     active: boolean;
+    lastDx: number;
   } | null>(null);
   const suppressClickRef = useRef(false);
   const { openFromSection } = useLightbox();
 
   const count = plates.length;
   const plate = plates[index];
+  const previousPlate = count > 1 ? plates[(index - 1 + count) % count] : plate;
+  const nextPlate = count > 1 ? plates[(index + 1) % count] : plate;
+  const slides = [previousPlate, plate, nextPlate];
 
   useEffect(() => {
-    if (!autoPlayMs || paused || dragging || count < 2) return;
+    const el = rootRef.current;
+    if (!el) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        setPreloadAdjacent(true);
+        io.disconnect();
+      },
+      { rootMargin: "600px 0px" }
+    );
+
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!autoPlayMs || paused || dragging || settling || count < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = window.setInterval(() => {
       setIndex((i) => (i + 1) % count);
     }, autoPlayMs);
     return () => window.clearInterval(t);
-  }, [autoPlayMs, paused, dragging, count]);
+  }, [autoPlayMs, paused, dragging, settling, count]);
 
-  const go = (dir: 1 | -1) => setIndex((i) => (i + dir + count) % count);
+  const jumpTo = (nextIndex: number) => {
+    setIndex(nextIndex);
+    setSlide("idle");
+    setDragging(false);
+    setSettling(false);
+    setDragX(0);
+    setResetting(false);
+  };
+
+  const startNavigation = (dir: 1 | -1) => {
+    if (count < 2 || settling) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      jumpTo((index + dir + count) % count);
+      return;
+    }
+
+    setSlide(dir === 1 ? "next" : "prev");
+    setSettling(true);
+  };
+
+  const go = (dir: 1 | -1) => {
+    if (dragging || settling || slide !== "idle") return;
+    startNavigation(dir);
+  };
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (count < 2 || settling || slide !== "idle") return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    dragRef.current = { x: e.clientX, y: e.clientY, id: e.pointerId, active: false };
+    dragRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      id: e.pointerId,
+      active: false,
+      lastDx: 0,
+    };
   };
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -89,6 +153,7 @@ export function PlateCarousel({
     if (!d || d.id !== e.pointerId) return;
     const dx = e.clientX - d.x;
     const dy = e.clientY - d.y;
+    d.lastDx = dx;
     if (!d.active) {
       if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
       if (Math.abs(dy) > Math.abs(dx)) {
@@ -109,23 +174,57 @@ export function PlateCarousel({
   const finishDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
     const d = dragRef.current;
     if (!d || d.id !== e.pointerId) return;
-    const dx = e.clientX - d.x;
+    const dx = d.lastDx;
     const wasActive = d.active;
     dragRef.current = null;
     if (!wasActive) return;
+
     suppressClickRef.current = true;
     window.setTimeout(() => {
       suppressClickRef.current = false;
     }, 250);
     setDragging(false);
     setDragX(0);
-    const threshold = 48;
-    if (dx <= -threshold) go(1);
-    else if (dx >= threshold) go(-1);
+
+    if (dx <= -DRAG_THRESHOLD) startNavigation(1);
+    else if (dx >= DRAG_THRESHOLD) startNavigation(-1);
+    else setSettling(true);
   };
+
+  const onTrackTransitionEnd = (e: ReactTransitionEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget || e.propertyName !== "transform") return;
+
+    if (slide === "next" || slide === "prev") {
+      const dir = slide === "next" ? 1 : -1;
+      setIndex((i) => (i + dir + count) % count);
+      setSlide("idle");
+      setSettling(false);
+      setResetting(true);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => setResetting(false));
+      });
+      return;
+    }
+
+    setSettling(false);
+  };
+
+  const trackTransform =
+    slide === "next"
+      ? "translate3d(-66.6667%, 0, 0)"
+      : slide === "prev"
+        ? "translate3d(0%, 0, 0)"
+        : `translate3d(calc(-33.3333% + ${dragX}px), 0, 0)`;
+  const trackTransition =
+    dragging || resetting
+      ? "none"
+      : `transform ${slide === "idle" ? SNAP_DURATION : NAV_DURATION}ms ${
+          slide === "idle" ? SNAP_EASE : NAV_EASE
+        }`;
 
   return (
     <div
+      ref={rootRef}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") go(1);
         if (e.key === "ArrowLeft") go(-1);
@@ -142,38 +241,67 @@ export function PlateCarousel({
       >
         <div className={`relative overflow-hidden bg-clay-soft ${frameClassName}`}>
           <div
-            className="h-full w-full touch-pan-y-pinch"
+            className="h-full w-full touch-pan-y-pinch select-none"
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={finishDrag}
             onPointerCancel={finishDrag}
-            style={{
-              transform: dragX ? `translateX(${dragX}px)` : undefined,
-              transition: dragging ? "none" : "transform 220ms cubic-bezier(0.25, 1, 0.5, 1)",
-            }}
           >
-              <button
-                type="button"
-                onClick={() => {
-                  if (suppressClickRef.current) {
-                    suppressClickRef.current = false;
-                    return;
-                  }
-                  if (dragging || Math.abs(dragX) > 4) return;
-                  openFromSection(sectionId, index);
-                }}
-                aria-label={`Open ${plate.label}, ${plate.caption ?? ""}, full screen`}
-                className="plate-img group relative block h-full w-full cursor-zoom-in"
-              >
-              <ResponsiveImage
-                src={plate.src}
-                alt={plate.alt}
-                fill
-                sizes={sizes}
-                className={imageClassName}
-                draggable={false}
-              />
-            </button>
+            <div
+              className="flex h-full w-[300%] will-change-transform"
+              style={{ transform: trackTransform, transition: trackTransition }}
+              onTransitionEnd={onTrackTransitionEnd}
+            >
+              {slides.map((p, i) => {
+                const isCurrent = i === 1;
+
+                return (
+                  <div
+                    key={count > 2 ? p.id : `${p.id}-${i}`}
+                    aria-hidden={!isCurrent}
+                    className="h-full w-1/3 shrink-0"
+                  >
+                    {isCurrent ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (suppressClickRef.current) {
+                            suppressClickRef.current = false;
+                            return;
+                          }
+                          if (dragging || settling || Math.abs(dragX) > 4) return;
+                          openFromSection(sectionId, index);
+                        }}
+                        aria-label={`Open ${p.label}, ${p.caption ?? ""}, full screen`}
+                        className="plate-img group relative block h-full w-full cursor-zoom-in"
+                      >
+                        <ResponsiveImage
+                          src={p.src}
+                          alt={p.alt}
+                          fill
+                          priority={preloadAdjacent}
+                          sizes={sizes}
+                          className={imageClassName}
+                          draggable={false}
+                        />
+                      </button>
+                    ) : (
+                      <div className="relative h-full w-full">
+                        <ResponsiveImage
+                          src={p.src}
+                          alt=""
+                          fill
+                          priority={preloadAdjacent}
+                          sizes={sizes}
+                          className={imageClassName}
+                          draggable={false}
+                        />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -213,7 +341,7 @@ export function PlateCarousel({
               <button
                 key={p.id}
                 type="button"
-                onClick={() => setIndex(i)}
+                onClick={() => jumpTo(i)}
                 aria-label={`Show view ${i + 1}: ${p.caption ?? p.label}`}
                 aria-current={i === index}
                 className={`relative h-14 w-16 shrink-0 overflow-hidden border transition sm:h-16 sm:w-20 ${

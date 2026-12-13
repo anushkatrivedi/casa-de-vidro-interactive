@@ -5,7 +5,7 @@ import { spacePlates } from "@/lib/site";
 
 export function Spaces() {
   return (
-    <section id="spaces" className="scroll-mt-24 bg-sand-deep pb-24 pt-10 sm:pt-20">
+    <section id="spaces" className="scroll-mt-24 bg-sand pb-10 pt-10 sm:pt-20">
       <SectionHeader 
       // numeral="VI" 
       title="The Rooms" 

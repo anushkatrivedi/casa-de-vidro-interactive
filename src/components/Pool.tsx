@@ -5,7 +5,7 @@ import { poolPlates } from "@/lib/site";
 
 export function Pool() {
   return (
-    <section id="pool" className="scroll-mt-24 bg-sand-deep pb-24 pt-16 sm:pt-20">
+    <section id="pool" className="scroll-mt-24 bg-sand pb-10 pt-16 sm:pt-20">
       <SectionHeader 
       // numeral="IV" 
       title="The Pool" 

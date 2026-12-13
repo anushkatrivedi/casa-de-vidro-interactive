@@ -498,7 +498,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
 
               {imageFrame && (
                 <figcaption
-                  className="absolute flex items-center gap-2 sm:gap-4"
+                  className="absolute flex items-center gap-2 sm:gap-4 pb-6"
                   style={{
                     left: imageFrame.left,
                     top: imageFrame.top + imageFrame.height + 8,
@@ -517,7 +517,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
                   >
                     <Arrow dir="prev" />
                   </button>
-                  <p className="min-w-0 flex-1 text-center text-sm leading-snug text-sand/85 sm:text-[0.95rem]">
+                  <p className="min-w-0 flex-1 text-center text-sm leading-snug text-sand/85 sm:text-[0.95rem] pt-4">
                     {current.caption}
                   </p>
                   <button

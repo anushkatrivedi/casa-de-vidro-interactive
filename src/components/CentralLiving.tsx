@@ -7,7 +7,7 @@ export function CentralLiving() {
   return (
     <section
       id="central-living"
-      className="scroll-mt-24 bg-sand pb-24 pt-16 sm:pt-20"
+      className="scroll-mt-24 bg-sand pb-10 pt-16 sm:pt-20"
     >
       <SectionHeader
         // numeral="III"

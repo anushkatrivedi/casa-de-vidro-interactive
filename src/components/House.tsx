@@ -5,14 +5,14 @@ import { housePlates } from "@/lib/site";
 
 export function House() {
   return (
-    <section id="house" className="scroll-mt-24 bg-sand-deep pb-24 pt-16 sm:pt-20">
+    <section id="house" className="scroll-mt-24 bg-sand pb-10 pt-16 sm:pt-20">
       <SectionHeader
         // numeral="II"
         title="The House"
         note="The exterior"
       />
       <Reveal className="mx-auto mt-2 max-w-[1200px] px-5 pt-1 text-center sm:px-4">
-        <p className="text-[clamp(1.1rem,1.8vw,1.35rem)] leading-relaxed text-ink-soft">
+        <p className="text-[clamp(1.1rem,1.8vw,1.35rem)] leading-relaxed text-ink-soft pb-4">
           Casa de Vidro, <i>Portuguese for House of Glass </i>— is a six-bedroom contemporary residence in Siolim, North Goa, conceived around light, volume, and effortless indoor-outdoor living.
         </p>
       </Reveal>

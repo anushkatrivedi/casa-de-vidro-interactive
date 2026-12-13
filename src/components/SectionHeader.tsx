@@ -10,7 +10,7 @@ export function SectionHeader({ title, note }: SectionHeaderProps) {
   return (
     <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
       <Reveal>
-        <div className="flex flex-col gap-4 border-b border-ink/15 pb-6 pt-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-4 border-b border-ink/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex items-baseline gap-5">
             {/* <span
               aria-hidden="true"

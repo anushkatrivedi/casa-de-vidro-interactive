@@ -13,7 +13,7 @@ export function MapSection() {
   const { openFromSection } = useLightbox();
 
   return (
-    <section id="location" className="scroll-mt-24 bg-sand pb-24 pt-16 sm:pt-20">
+    <section id="location" className="scroll-mt-24 bg-sand pb-10 pt-16 sm:pt-20">
       <SectionHeader 
       // numeral="I" 
       title="The Location" 
