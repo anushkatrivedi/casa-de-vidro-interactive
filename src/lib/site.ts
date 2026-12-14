@@ -1,5 +1,5 @@
 export function assetPath(p: string) {
-  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "/casa-de-vidro-interactive";
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "/casa-de-vidro";
   return `${base}${p}`;
 }
 
@@ -22,8 +22,10 @@ export const brand = {
   cta: "Arrange a private viewing",
   email: "antus@prosperraglobalrealty.com",
   phone: "+919810035255",
+  phoneDisplay: "+91 98100 35255",
   whatsapp: "919810035255",
   instagram: "https://www.instagram.com/encanto.homes/",
+  address: "Kudal, Madla Bhat Rd, Siolim, Goa 403517",
   logo: {
     src: "/images/brand/casa-de-vidro-logo.png",
     alt: "Casa de Vidro",

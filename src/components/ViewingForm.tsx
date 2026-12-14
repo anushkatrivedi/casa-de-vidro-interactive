@@ -8,6 +8,7 @@ type Role = "broker" | "client";
 type FormValues = {
   name: string;
   email: string;
+  countryCode: string;
   phone: string;
   role: Role | "";
 };
@@ -16,15 +17,24 @@ type FieldErrors = Partial<Record<keyof FormValues, string>>;
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const EMPTY: FormValues = { name: "", email: "", phone: "", role: "" };
+const EMPTY: FormValues = {
+  name: "",
+  email: "",
+  countryCode: "+91",
+  phone: "",
+  role: "",
+};
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const COUNTRY_CODE_RE = /^\+[0-9]{1,4}$/;
 
 function validate(values: FormValues): FieldErrors {
   const errors: FieldErrors = {};
   const name = values.name.trim();
   const email = values.email.trim();
+  const countryCode = values.countryCode.trim();
   const phone = values.phone.trim();
+  const phoneDigits = phone.replace(/\D/g, "");
 
   if (name.length < 2) errors.name = "Please enter your name.";
   else if (name.length > 120) errors.name = "That name is too long.";
@@ -32,8 +42,15 @@ function validate(values: FormValues): FieldErrors {
   if (!EMAIL_RE.test(email)) errors.email = "Please enter a valid email address.";
   else if (email.length > 254) errors.email = "That email is too long.";
 
-  if (phone.replace(/\D/g, "").length < 7) errors.phone = "Please enter a valid phone number.";
-  else if (phone.length > 24) errors.phone = "That phone number is too long.";
+  if (!COUNTRY_CODE_RE.test(countryCode)) {
+    errors.countryCode = "Use a valid code (e.g. +91).";
+  }
+
+  if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+    errors.phone = "Please enter a valid phone number.";
+  } else if (phone.length > 20) {
+    errors.phone = "That phone number is too long.";
+  }
 
   if (!values.role) errors.role = "Please select an option.";
 
@@ -58,9 +75,11 @@ export function ViewingForm() {
   };
 
   const focusFirstError = (fieldErrors: FieldErrors) => {
-    const order: (keyof FormValues)[] = ["name", "email", "phone", "role"];
+    const order: (keyof FormValues)[] = ["name", "phone", "countryCode", "email", "role"];
     const first = order.find((key) => fieldErrors[key]);
-    if (first) document.getElementById(`viewing-${first}`)?.focus();
+    if (!first) return;
+    const id = first === "countryCode" ? "viewing-country-code" : `viewing-${first}`;
+    document.getElementById(id)?.focus();
   };
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -98,12 +117,14 @@ export function ViewingForm() {
     setStatus("submitting");
 
     try {
+      const countryCode = values.countryCode.trim();
+      const phone = values.phone.trim().replace(/\s+/g, "");
       const { error } = await getSupabaseClient()
         .from("viewing_requests")
         .insert({
           name: values.name.trim(),
           email: values.email.trim(),
-          phone: values.phone.trim(),
+          phone: `${countryCode}${phone}`,
           role: values.role,
           user_agent: navigator.userAgent.slice(0, 400),
         });
@@ -192,19 +213,46 @@ export function ViewingForm() {
           <label htmlFor="viewing-phone" className="archival mb-1 block text-cream/70">
             Phone
           </label>
-          <input
-            id="viewing-phone"
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            maxLength={24}
-            value={values.phone}
-            onChange={(e) => update("phone", e.target.value)}
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? "viewing-phone-error" : undefined}
-            className={fieldClass(Boolean(errors.phone))}
-          />
+          <div className="flex items-end gap-3">
+            <div className="w-[4.5rem] shrink-0">
+              <label htmlFor="viewing-country-code" className="sr-only">
+                Country code
+              </label>
+              <input
+                id="viewing-country-code"
+                name="countryCode"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel-country-code"
+                maxLength={5}
+                value={values.countryCode}
+                onChange={(e) => update("countryCode", e.target.value)}
+                aria-invalid={Boolean(errors.countryCode)}
+                aria-describedby={errors.countryCode ? "viewing-country-code-error" : undefined}
+                className={fieldClass(Boolean(errors.countryCode))}
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <input
+                id="viewing-phone"
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel-national"
+                maxLength={20}
+                value={values.phone}
+                onChange={(e) => update("phone", e.target.value)}
+                aria-invalid={Boolean(errors.phone)}
+                aria-describedby={errors.phone ? "viewing-phone-error" : undefined}
+                className={fieldClass(Boolean(errors.phone))}
+              />
+            </div>
+          </div>
+          {errors.countryCode && (
+            <p id="viewing-country-code-error" className="mt-2 text-sm text-sun">
+              {errors.countryCode}
+            </p>
+          )}
           {errors.phone && (
             <p id="viewing-phone-error" className="mt-2 text-sm text-sun">
               {errors.phone}

@@ -16,17 +16,63 @@ export function Viewing() {
           </h2>
         </Reveal>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:items-start lg:gap-16">
+        <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:items-start lg:gap-16">
           <Reveal delay={140}>
             <p className="max-w-[26rem] leading-relaxed text-cream/80">
               This page is a showcase for the Mansion. The full dossier — drawings, the site,
               and the house in plan and section — is available on request.
             </p>
             <p className="archival mt-8 text-cream/50">Tell us how to reach you</p>
+            <div className="mt-8">
+              <ViewingForm />
+            </div>
           </Reveal>
 
-          <Reveal delay={220}>
-            <ViewingForm />
+          <Reveal delay={220} className="lg:pt-24">
+            <div className="border-t border-cream/15 pt-8 lg:border-t-0 lg:pt-0">
+              <p className="archival text-cream/50">Casa de Vidro</p>
+              <p className="mt-4 max-w-[18rem] text-base leading-relaxed text-cream/85">
+                {brand.address}
+              </p>
+
+              <div className="mt-10 space-y-6">
+                <div>
+                  <p className="archival text-cream/50">Encanto Homes</p>
+                  <a
+                    href={`tel:${brand.phone}`}
+                    className="mt-3 inline-flex min-h-11 items-center text-base text-cream/85 transition-colors hover:text-cream"
+                  >
+                    {brand.phoneDisplay}
+                  </a>
+                </div>
+
+                <div>
+                  <p className="archival text-cream/50">Instagram</p>
+                  <a
+                    href={brand.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex min-h-11 items-center gap-2 text-base text-cream/85 transition-colors hover:text-cream"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
+                      <path d="M17.5 6.5h.01" />
+                    </svg>
+                    <span>@encanto.homes</span>
+                  </a>
+                </div>
+              </div>
+            </div>
           </Reveal>
         </div>
       </div>

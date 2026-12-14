@@ -3,23 +3,6 @@ import { Reveal } from "@/components/Reveal";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { assetPath, brand, heroPlate } from "@/lib/site";
 
-function Arrow() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="h-4 w-4"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M5 12h14m-5-5 5 5-5 5" />
-    </svg>
-  );
-}
-
 export function Hero() {
   return (
     <section

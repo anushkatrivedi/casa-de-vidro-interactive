@@ -32,9 +32,15 @@ const archivo = Archivo({
   display: "swap",
 });
 
+const siteUrl = "https://encantohomes.in/casa-de-vidro";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: `${brand.name} — An Architectural Record`,
   description: brand.tagline,
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export const viewport: Viewport = {
