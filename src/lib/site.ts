@@ -10,6 +10,8 @@ export type Plate = {
   label: string;
   caption?: string;
   ratio: string;
+  width: number;
+  height: number;
 };
 
 export const brand = {
@@ -54,6 +56,8 @@ export const mapPlate: Plate = {
   label: "The setting",
   caption: "Siolim, Goa — where the house stands",
   ratio: "landscape",
+    width: 1536,
+    height: 1024,
 };
 
 export const housePlates: Plate[] = [
@@ -64,6 +68,8 @@ export const housePlates: Plate[] = [
   //   label: "The Exterior",
   //   caption: "Expansive glass meets soaring triple-height volumes, drawing coastal light deep inside.",
   //   ratio: "landscape",
+  //   width: 2000,
+  //   height: 1349,
   // },
   {
     id: "exterior-2",
@@ -72,6 +78,8 @@ export const housePlates: Plate[] = [
     label: "The Mansion - An Origami Home",
     caption: "Bold terracotta columns meet folded origami roof in a home built to make a statement.",
     ratio: "wide",
+    width: 2000,
+    height: 1493,
   },
   {
     id: "exterior-balcao",
@@ -80,6 +88,8 @@ export const housePlates: Plate[] = [
     label: "The Balcão — Entry",
     caption: "A modern Goan balcão recessed into the façade, framing a calm pause before stepping inside.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   }
 ];
 
@@ -91,6 +101,8 @@ export const poolPlates: Plate[] = [
     label: "The Pool",
     caption: "The water isn't tucked away at the edge—its carved right into the architecture",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "pool-bar",
@@ -99,6 +111,8 @@ export const poolPlates: Plate[] = [
     label: "The Pool — Bar",
     caption: "Flowing alongside the central living pavilion, it's anchored by a sunken pool bar set beneath sculptural columns and exposed concrete",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   }
 ];
 
@@ -110,6 +124,8 @@ export const centralLivingPlates: Plate[] = [
     label: "Central Living",
     caption: "The central living pavilion isn’t designed merely as a lounge, but as an open, sunlit sanctuary for slow mornings..",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "central-living-pool",
@@ -118,6 +134,8 @@ export const centralLivingPlates: Plate[] = [
     label: "Central Living",
     caption: "Opening straight onto the pool, it’s where everything naturally converges at Casa de Vidro.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "central-top-down",
@@ -126,6 +144,8 @@ export const centralLivingPlates: Plate[] = [
     label: "Central Living",
     caption: "From the upper bridge, clean geometry and a sweeping cane light reveal the gravitational centre of the home.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "central-indoor-outdoor",
@@ -134,6 +154,8 @@ export const centralLivingPlates: Plate[] = [
     label: "Central Living",
     caption: "Designed to blur the line between indoors and out.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   // {
   //   id: "central-kitchen",
@@ -142,6 +164,8 @@ export const centralLivingPlates: Plate[] = [
   //   label: "The Kitchen",
   //   caption: "The main kitchen, open to the central living space.",
   //   ratio: "landscape",
+  //   width: 2000,
+  //   height: 1333,
   // },
   // {
   //   id: "central-bridge",
@@ -150,6 +174,8 @@ export const centralLivingPlates: Plate[] = [
   //   label: "The Bridge",
   //   caption: "The bridge across the volume.",
   //   ratio: "portrait",
+  //   width: 2000,
+  //   height: 3000,
   // },
 ];
 
@@ -161,6 +187,8 @@ export const leisurePlates: Plate[] = [
     label: "Den & Lounge",
     caption: "A relaxed lounge beside the water with a pool table, built for unscripted hours and friendly wagers.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "leisure-outdoor-deck",
@@ -169,6 +197,8 @@ export const leisurePlates: Plate[] = [
     label: "Outdoor Deck",
     caption: "Opening directly off the living and dining, a quiet garden lounge is framed by angled terracotta walls and raw laterite",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "leisure-outdoor-deck-garden",
@@ -177,6 +207,8 @@ export const leisurePlates: Plate[] = [
     label: "Outdoor Deck — Garden",
     caption: "Surrounded by lush greenery, an outdoor deck designed for quiet coffees in soft Goan light.",
     ratio: "landscape",
+    width: 2000,
+    height: 1500,
   },
   {
     id: "leisure-family-living",
@@ -185,6 +217,8 @@ export const leisurePlates: Plate[] = [
     label: "Family Living",
     caption: "Set beneath a double-height pitched roof, an intimate family lounge lit by sculptural pendants",
     ratio: "portrait",
+    width: 2000,
+    height: 3000,
   },
   {
     id: "leisure-open-terrace",
@@ -193,6 +227,8 @@ export const leisurePlates: Plate[] = [
     label: "Open Terrace",
     caption: "Carved into the upper roofline, an open-air lounge built for lingering evenings",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "leisure-open-terrace-exterior",
@@ -201,6 +237,8 @@ export const leisurePlates: Plate[] = [
     label: "Open Terrace — Exterior",
     caption: "Viewed from above, a private terrace tucked cleanly into the folded roof.",
     ratio: "landscape",
+    width: 2000,
+    height: 1391,
   },
 ];
 
@@ -212,6 +250,8 @@ export const spacePlates: Plate[] = [
     label: "First Floor Master",
     caption: "An expansive master suite with a private lounge and balcony.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "second-floor-master",
@@ -220,6 +260,8 @@ export const spacePlates: Plate[] = [
     label: "Second Floor Master",
     caption: "An elevated master suite set beneath sloped concrete.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "first-floor-master-bathroom",
@@ -228,6 +270,8 @@ export const spacePlates: Plate[] = [
     label: "First Floor Master Bathroom",
     caption: "Ensuite bath and vanity.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "second-floor-master-bathroom",
@@ -236,6 +280,8 @@ export const spacePlates: Plate[] = [
     label: "Second Floor Master Bathroom",
     caption: "An ensuite bath with a rain shower.",
     ratio: "portrait",
+    width: 1333,
+    height: 2000,
   },
   {
     id: "open-shower",
@@ -244,6 +290,8 @@ export const spacePlates: Plate[] = [
     label: "Open Shower",
     caption: "An open-to-sky shower grounded by river pebbles and textured terracotta.",
     ratio: "portrait",
+    width: 1333,
+    height: 2000,
   },
   {
     id: "open-jacuzzi",
@@ -252,6 +300,8 @@ export const spacePlates: Plate[] = [
     label: "Open Jacuzzi",
     caption: "A private open-air jacuzzi set beneath the sky.",
     ratio: "portrait",
+    width: 1333,
+    height: 2000,
   },
   {
     id: "first-floor-suite",
@@ -260,6 +310,8 @@ export const spacePlates: Plate[] = [
     label: "First Floor Suite",
     caption: "An airy suite anchored by a suspended daybed.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "suite-walk-in-wardrobe",
@@ -268,6 +320,8 @@ export const spacePlates: Plate[] = [
     label: "Suite Walk-in Wardrobe",
     caption: "A private dressing corridor.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "suite-bathroom",
@@ -276,6 +330,8 @@ export const spacePlates: Plate[] = [
     label: "Suite Bathroom",
     caption: "Ensuite bath and vanity.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "guest-bedroom",
@@ -284,6 +340,8 @@ export const spacePlates: Plate[] = [
     label: "Guest Bedroom",
     caption: "A restful guest room with a rattan reading corner.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "guest-bathroom",
@@ -292,6 +350,8 @@ export const spacePlates: Plate[] = [
     label: "Guest Bathroom",
     caption: "A sunlit bath with a walk-in shower.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "gf-room",
@@ -300,6 +360,8 @@ export const spacePlates: Plate[] = [
     label: "Ground Floor Room",
     caption: "Just off the main living pavilion, a sunlit ground-floor bedroom opening to the garden.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "gf-room-dresser-study",
@@ -308,6 +370,8 @@ export const spacePlates: Plate[] = [
     label: "GF Room — Dresser & Study",
     caption: "Tucked along the bedroom wall, a floating dresser and study.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "gf-bathroom",
@@ -316,6 +380,8 @@ export const spacePlates: Plate[] = [
     label: "GF Bathroom",
     caption: "The ground-floor bath with a walk-in rain shower.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
   {
     id: "leisure-gf-balcony",
@@ -324,6 +390,8 @@ export const spacePlates: Plate[] = [
     label: "Ground Floor Balcony",
     caption: "Set along the garden edge, a private outdoor sit-out.",
     ratio: "landscape",
+    width: 2000,
+    height: 1333,
   },
 ];
 

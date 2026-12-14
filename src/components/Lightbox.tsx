@@ -115,6 +115,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const prevFocusRef = useRef<HTMLElement | null>(null);
   const suppressClickRef = useRef(false);
+  const scrollLockRef = useRef<{ y: number; body: string; html: string } | null>(null);
 
   const plates = getGlobalPlatesFlat();
   const maxIndex = getMaxGlobalIndex();
@@ -246,6 +247,8 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (navDirection !== null || snap) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("button")) return;
     dragRef.current = {
       x: e.clientX,
       y: e.clientY,
@@ -384,10 +387,42 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
       }
     };
     document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+
+    const html = document.documentElement;
+    const body = document.body;
+    const scrollY = window.scrollY;
+    scrollLockRef.current = {
+      y: scrollY,
+      body: body.getAttribute("style") ?? "",
+      html: html.getAttribute("style") ?? "",
+    };
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      const lock = scrollLockRef.current;
+      if (lock) {
+        if (lock.body) body.setAttribute("style", lock.body);
+        else body.removeAttribute("style");
+        if (lock.html) html.setAttribute("style", lock.html);
+        else html.removeAttribute("style");
+        window.scrollTo(0, lock.y);
+        scrollLockRef.current = null;
+      } else {
+        html.style.overflow = "";
+        body.style.overflow = "";
+        body.style.position = "";
+        body.style.top = "";
+        body.style.left = "";
+        body.style.right = "";
+        body.style.width = "";
+      }
     };
   }, [isOpen, close, navigate]);
 
@@ -410,14 +445,21 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
           role="dialog"
           aria-modal="true"
           aria-label={`${current.label}, image ${activeIndex + 1} of ${maxIndex + 1}`}
-          className="fixed inset-0 z-50 flex flex-col bg-black/90 backdrop-blur-sm [-webkit-tap-highlight-color:transparent]"
+          className="fixed inset-0 z-50 flex touch-none flex-col overscroll-none bg-black/90 backdrop-blur-sm [-webkit-tap-highlight-color:transparent]"
           onClick={close}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={finishDrag}
+          onPointerCancel={cancelDrag}
         >
           <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-end px-4 py-3 sm:px-6">
             <button
               type="button"
               ref={closeButtonRef}
-              onClick={close}
+              onClick={(e) => {
+                e.stopPropagation();
+                close();
+              }}
               aria-label="Close"
               className="pointer-events-auto grid h-11 w-11 place-items-center rounded-full border border-sand/25 text-sand transition hover:border-sand/60 hover:bg-sand/10"
             >
@@ -439,12 +481,8 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
             <figure ref={frameRef} className="relative flex h-full min-h-0 w-full flex-col">
               <div
                 ref={stageRef}
-                className="relative min-h-0 w-full flex-1 cursor-grab touch-pan-y-pinch select-none overflow-hidden active:cursor-grabbing"
+                className="relative min-h-0 w-full flex-1 cursor-grab select-none overflow-hidden active:cursor-grabbing"
                 onClick={onStageClick}
-                onPointerDown={onPointerDown}
-                onPointerMove={onPointerMove}
-                onPointerUp={finishDrag}
-                onPointerCancel={cancelDrag}
               >
                 <div
                   className="flex h-full w-full will-change-transform"

@@ -49,12 +49,36 @@ type PlateCarouselProps = {
   showThumbnails?: boolean;
 };
 
+function ExpandHint() {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-ink/45 px-2.5 py-1.5 text-sand/90 backdrop-blur-sm transition-opacity duration-300 group-hover:bg-ink/60 sm:bottom-4 sm:right-4"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="h-3.5 w-3.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+      </svg>
+      <span className="archival hidden text-[0.55rem] tracking-[0.16em] text-sand/90 sm:inline">
+        Expand
+      </span>
+    </span>
+  );
+}
+
 export function PlateCarousel({
   plates,
   ariaLabel,
   sectionId,
   autoPlayMs = 0,
-  frameClassName = "h-[clamp(28rem,44vh,20rem)]",
+  frameClassName = "h-[clamp(20rem,72vw,28rem)] sm:h-[clamp(28rem,44vh,40rem)]",
   imageClassName = "object-contain",
   sizes = "(min-width: 1024px) 1200px, 100vw",
   showThumbnails = true,
@@ -83,6 +107,10 @@ export function PlateCarousel({
   const previousPlate = count > 1 ? plates[(index - 1 + count) % count] : plate;
   const nextPlate = count > 1 ? plates[(index + 1) % count] : plate;
   const slides = [previousPlate, plate, nextPlate];
+  const isPortrait = plate.height > plate.width;
+  const frameStyle = !isPortrait
+    ? { aspectRatio: `${plate.width} / ${plate.height}` }
+    : undefined;
 
   useEffect(() => {
     const el = rootRef.current;
@@ -239,9 +267,12 @@ export function PlateCarousel({
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
       >
-        <div className={`relative overflow-hidden bg-color-sand ${frameClassName}`}>
+        <div
+          className={`relative overflow-hidden bg-color-sand ${isPortrait ? frameClassName : "w-full"}`}
+          style={frameStyle}
+        >
           <div
-            className="h-full w-full touch-pan-y-pinch select-none"
+            className={isPortrait ? "h-full w-full touch-pan-y-pinch select-none" : "absolute inset-0 touch-pan-y-pinch select-none"}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={finishDrag}
@@ -284,6 +315,7 @@ export function PlateCarousel({
                           className={imageClassName}
                           draggable={false}
                         />
+                        <ExpandHint />
                       </button>
                     ) : (
                       <div className="relative h-full w-full">
