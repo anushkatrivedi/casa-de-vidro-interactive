@@ -20,7 +20,10 @@ export const brand = {
   tagline:
     "A glass house wrapped in bright terracotta, lifted into the trees. An architectural statement in the heart of Goa.",
   cta: "Arrange a private viewing",
-  email: "private@casadevidro.example",
+  email: "antus@prosperraglobalrealty.com",
+  phone: "+919810035255",
+  whatsapp: "919810035255",
+  instagram: "https://www.instagram.com/encanto.homes/",
   logo: {
     src: "/images/brand/casa-de-vidro-logo.png",
     alt: "Casa de Vidro",

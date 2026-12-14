@@ -116,6 +116,23 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
   const prevFocusRef = useRef<HTMLElement | null>(null);
   const suppressClickRef = useRef(false);
   const scrollLockRef = useRef<{ y: number; body: string; html: string } | null>(null);
+  const closeDestRef = useRef<string | null>(null);
+  const globalIndexRef = useRef<number | null>(null);
+  const navDirectionRef = useRef<1 | -1 | null>(null);
+  const snapRef = useRef(false);
+  const reduceMotionRef = useRef(false);
+
+  useEffect(() => {
+    globalIndexRef.current = globalIndex;
+  }, [globalIndex]);
+
+  useEffect(() => {
+    navDirectionRef.current = navDirection;
+  }, [navDirection]);
+
+  useEffect(() => {
+    snapRef.current = snap;
+  }, [snap]);
 
   const plates = getGlobalPlatesFlat();
   const maxIndex = getMaxGlobalIndex();
@@ -128,7 +145,10 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduceMotion(media.matches);
+    const update = () => {
+      setReduceMotion(media.matches);
+      reduceMotionRef.current = media.matches;
+    };
     update();
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
@@ -200,10 +220,10 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
   );
 
   const close = useCallback(() => {
-    if (globalIndex === null) return;
+    const idx = globalIndexRef.current;
+    if (idx === null) return;
     const max = getMaxGlobalIndex();
-    const destId =
-      globalIndex === max ? "record" : getContextAtGlobalIndex(globalIndex)?.elementId;
+    closeDestRef.current = idx === max ? "record" : (getContextAtGlobalIndex(idx)?.elementId ?? null);
     suppressClickRef.current = false;
     setImageFrame(null);
     setGlobalIndex(null);
@@ -212,37 +232,26 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
     setNavDirection(null);
     setSnap(false);
     navTargetRef.current = null;
-    prevFocusRef.current?.focus();
-    if (destId) {
-      requestAnimationFrame(() => {
-        const el = document.getElementById(destId);
-        if (el) {
-          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-        }
-      });
+    prevFocusRef.current?.focus({ preventScroll: true });
+  }, []);
+
+  const navigate = useCallback((dir: 1 | -1) => {
+    const idx = globalIndexRef.current;
+    if (idx === null || navDirectionRef.current !== null || snapRef.current) return;
+    const target = idx + dir;
+    if (target < 0 || target > getMaxGlobalIndex()) return;
+
+    setDragging(false);
+    setDragX(0);
+
+    if (reduceMotionRef.current) {
+      setGlobalIndex(target);
+      return;
     }
-  }, [globalIndex]);
 
-  const navigate = useCallback(
-    (dir: 1 | -1) => {
-      if (globalIndex === null || navDirection !== null || snap) return;
-      const target = globalIndex + dir;
-      if (target < 0 || target > getMaxGlobalIndex()) return;
-
-      setDragging(false);
-      setDragX(0);
-
-      if (reduceMotion) {
-        setGlobalIndex(target);
-        return;
-      }
-
-      navTargetRef.current = target;
-      setNavDirection(dir);
-    },
-    [globalIndex, navDirection, reduceMotion, snap]
-  );
+    navTargetRef.current = target;
+    setNavDirection(dir);
+  }, []);
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (navDirection !== null || snap) return;
@@ -407,12 +416,12 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
     return () => {
       document.removeEventListener("keydown", onKey);
       const lock = scrollLockRef.current;
+      const destId = closeDestRef.current;
       if (lock) {
         if (lock.body) body.setAttribute("style", lock.body);
         else body.removeAttribute("style");
         if (lock.html) html.setAttribute("style", lock.html);
         else html.removeAttribute("style");
-        window.scrollTo(0, lock.y);
         scrollLockRef.current = null;
       } else {
         html.style.overflow = "";
@@ -422,6 +431,15 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
         body.style.left = "";
         body.style.right = "";
         body.style.width = "";
+      }
+
+      const destEl = destId ? document.getElementById(destId) : null;
+      closeDestRef.current = null;
+      if (destEl) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        destEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      } else if (lock) {
+        window.scrollTo(0, lock.y);
       }
     };
   }, [isOpen, close, navigate]);
