@@ -148,7 +148,8 @@ img {
 }
 
 .link-line:hover::after,
-.link-line:focus-visible::after {
+.link-line:focus-visible::after,
+.link-line:active::after {
   transform: scaleX(1);
   transform-origin: left;
 }
