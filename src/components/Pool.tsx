@@ -9,7 +9,8 @@ export function Pool() {
       <SectionHeader 
       // numeral="IV" 
       title="The Pool" 
-      note="The splash zone" />
+      note="Lap Pool & Sunken Bar " />
+      
       <Reveal variant="scale">
         <PlateCarousel
           plates={poolPlates}

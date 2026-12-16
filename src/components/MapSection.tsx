@@ -19,7 +19,7 @@ export function MapSection() {
       title="The Location" 
       note="Siolim, Goa" />
       <Reveal className="mx-auto mt-2 max-w-[1200px] px-5 pt-1 text-center sm:px-4">
-        <p className="text-[clamp(1.1rem,1.8vw,1.35rem)] leading-relaxed text-ink-soft">
+        <p className="text-[clamp(1.1rem,1.8vw,1.35rem)] leading-relaxed text-ink-soft pb-4">
           Nestled in lush Siolim, placing North Goa’s beaches and dining minutes away while keeping the rush at bay.
         </p>
       </Reveal>
@@ -29,14 +29,14 @@ export function MapSection() {
             type="button"
             onClick={() => openFromSection("location", 0)}
             aria-label={`Open ${MAP_LABEL} — ${MAP_CAPTION}, full screen`}
-            className="group relative block w-full cursor-zoom-in"
+            className="group relative mx-auto block w-full cursor-zoom-in sm:max-w-[860px]"
           >
             <div className="relative aspect-[3/2] overflow-hidden">
               <ResponsiveImage
                 src={mapPlate.src}
                 alt={mapPlate.alt}
                 fill
-                sizes="(min-width: 1024px) 1120px, 100vw"
+                sizes="(min-width: 1024px) 860px, 100vw"
                 className="object-contain transition-transform duration-700 group-hover:scale-[1.01]"
               />
               <span

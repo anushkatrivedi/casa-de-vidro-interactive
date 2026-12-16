@@ -12,7 +12,7 @@ export function CentralLiving() {
       <SectionHeader
         // numeral="III"
         title="Central Living"
-        note="The heart of the Home"
+        note="where everything naturally converges"
       />
       <Reveal variant="scale">
         <PlateCarousel

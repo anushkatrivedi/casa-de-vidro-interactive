@@ -9,7 +9,7 @@ export function Spaces() {
       <SectionHeader 
       // numeral="VI" 
       title="The Rooms" 
-      note="Bedrooms that inspire Luxury" />
+      note="Six Private Ensuite Bedrooms " />
       <Reveal variant="scale">
         <PlateCarousel
           plates={spacePlates}

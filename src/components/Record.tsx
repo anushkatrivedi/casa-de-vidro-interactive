@@ -43,10 +43,10 @@ const actionClass =
 
 export function Record() {
   return (
-    <section id="record" className="scroll-mt-24 bg-sand pb-24 pt-16 sm:pt-20">
+    <section id="record" className="scroll-mt-24 bg-sand-deep pb-24 pt-16 sm:pt-20">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-10">
         <Reveal>
-          <div className="flex flex-col gap-4 border-b border-ink/15 pb-6 pt-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-4 pb-6 pt-4 sm:flex-row sm:items-center sm:gap-4">
             <h2 className="font-display text-[clamp(2.1rem,4vw,3.3rem)] leading-[0.98]">
               Specifications
             </h2>
@@ -57,20 +57,21 @@ export function Record() {
         </Reveal>
 
         <Reveal delay={80}>
-          <dl className="mt-2">
-            {record.map((row) => (
-              <div
-                key={row.term}
-                className="flex items-baseline justify-between gap-6 border-b border-ink/12 py-4"
-              >
-                <dt className="archival text-ink-soft">{row.term}</dt>
-                <dd className="font-display text-[clamp(0.9rem,2vw,0.7rem)] italic text-terracotta-deep">
-                  {row.detail}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-8 flex items-center justify-center gap-3">
+          <div className="mx-auto max-w-[920px]">
+            <dl className="mt-2">
+              {record.map((row) => (
+                <div
+                  key={row.term}
+                  className="flex items-baseline justify-between gap-6 border-b border-ink/12 py-4"
+                >
+                  <dt className="archival text-ink-soft">{row.term}</dt>
+                  <dd className="font-display text-[clamp(0.9rem,2vw,0.7rem)] italic text-terracotta-deep">
+                    {row.detail}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-8 flex items-center justify-center gap-3">
             <a href={`tel:${brand.phone}`} aria-label="Call" title="Call" className={actionClass}>
               <PhoneIcon />
             </a>
@@ -97,6 +98,7 @@ export function Record() {
             >
               <InstagramIcon />
             </a>
+            </div>
           </div>
         </Reveal>
       </div>

@@ -78,9 +78,9 @@ export function PlateCarousel({
   ariaLabel,
   sectionId,
   autoPlayMs = 0,
-  frameClassName = "h-[clamp(20rem,72vw,28rem)] sm:h-[clamp(28rem,44vh,40rem)]",
+  frameClassName = "h-[clamp(20rem,72vw,28rem)] sm:h-[clamp(22rem,36vh,30rem)]",
   imageClassName = "object-contain",
-  sizes = "(min-width: 1024px) 1200px, 100vw",
+  sizes = "(min-width: 1024px) 860px, 100vw",
   showThumbnails = true,
 }: PlateCarouselProps) {
   const [index, setIndex] = useState(0);
@@ -268,7 +268,7 @@ export function PlateCarousel({
         onBlur={() => setPaused(false)}
       >
         <div
-          className={`relative overflow-hidden bg-color-sand ${isPortrait ? frameClassName : "w-full"}`}
+          className={`relative mx-auto overflow-hidden bg-color-sand ${isPortrait ? frameClassName : "w-full sm:max-w-[860px]"}`}
           style={frameStyle}
         >
           <div
