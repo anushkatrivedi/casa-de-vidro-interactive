@@ -14,6 +14,8 @@ export type Plate = {
   height: number;
 };
 
+const whatsappMessage = "Can I get more information on Casa de Vidro?";
+
 export const brand = {
   name: "Casa de Vidro",
   latin: "Casa de Vidro — Portuguese for “glass house”.",
@@ -24,6 +26,8 @@ export const brand = {
   phone: "+919810035255",
   phoneDisplay: "+91 98100 35255",
   whatsapp: "919810035255",
+  whatsappMessage,
+  whatsappUrl: `https://wa.me/919810035255?text=${encodeURIComponent(whatsappMessage)}`,
   instagram: "https://www.instagram.com/encanto.homes/",
   address: "Kudal, Madla Bhat Rd, Siolim, Goa 403517",
   logo: {

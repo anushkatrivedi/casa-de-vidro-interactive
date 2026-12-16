@@ -70,7 +70,17 @@ export function ViewingForm() {
   }, []);
 
   const update = <K extends keyof FormValues>(key: K, value: FormValues[K]) => {
-    setValues((prev) => ({ ...prev, [key]: value }));
+    let next = value;
+    if (key === "countryCode" && typeof value === "string") {
+      const digits = value.replace(/\D/g, "").slice(0, 4);
+      next = `+${digits}` as FormValues[K];
+    }
+    if (key === "phone" && typeof value === "string") {
+      const cleaned = value.replace(/[^\d\s-]/g, "");
+      let digitCount = 0;
+      next = cleaned.replace(/\d/g, (digit) => (digitCount++ < 15 ? digit : "")) as FormValues[K];
+    }
+    setValues((prev) => ({ ...prev, [key]: next }));
     setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev));
   };
 
@@ -196,6 +206,7 @@ export function ViewingForm() {
             type="text"
             autoComplete="name"
             maxLength={120}
+            placeholder="Your name"
             value={values.name}
             onChange={(e) => update("name", e.target.value)}
             aria-invalid={Boolean(errors.name)}
@@ -222,9 +233,10 @@ export function ViewingForm() {
                 id="viewing-country-code"
                 name="countryCode"
                 type="tel"
-                inputMode="tel"
+                inputMode="numeric"
                 autoComplete="tel-country-code"
                 maxLength={5}
+                placeholder="+91"
                 value={values.countryCode}
                 onChange={(e) => update("countryCode", e.target.value)}
                 aria-invalid={Boolean(errors.countryCode)}
@@ -240,6 +252,7 @@ export function ViewingForm() {
                 inputMode="tel"
                 autoComplete="tel-national"
                 maxLength={20}
+                placeholder="98100 35255"
                 value={values.phone}
                 onChange={(e) => update("phone", e.target.value)}
                 aria-invalid={Boolean(errors.phone)}
@@ -271,6 +284,7 @@ export function ViewingForm() {
             inputMode="email"
             autoComplete="email"
             maxLength={254}
+            placeholder="you@example.com"
             value={values.email}
             onChange={(e) => update("email", e.target.value)}
             aria-invalid={Boolean(errors.email)}

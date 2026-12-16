@@ -155,15 +155,17 @@ export function Header() {
             aria-label="Primary"
             className="col-start-2 hidden justify-self-center items-center gap-3 lg:flex xl:gap-7"
           >
-            {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="nav-link link-line text-ink-soft transition-colors hover:text-ink"
-              >
-                {item.label}
-              </a>
-            ))}
+            {nav
+              .filter((item) => item.href !== "#viewing")
+              .map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="nav-link link-line text-ink-soft transition-colors hover:text-ink"
+                >
+                  {item.label}
+                </a>
+              ))}
           </nav>
 
           <div className="col-start-3 flex items-center justify-self-end gap-2">

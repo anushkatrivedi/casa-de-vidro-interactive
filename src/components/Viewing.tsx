@@ -2,6 +2,25 @@ import { Reveal } from "@/components/Reveal";
 import { ViewingForm } from "@/components/ViewingForm";
 import { brand, nav } from "@/lib/site";
 
+const actionClass =
+  "grid h-10 w-10 place-items-center rounded-full border border-cream/20 text-cream/80 transition-colors duration-200 hover:border-cream/45 hover:text-cream focus-visible:border-cream/45 focus-visible:text-cream";
+
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12.81 19.79 19.79 0 0 1 1.08 4.16 2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 17.92Z" />
+    </svg>
+  );
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+    </svg>
+  );
+}
+
 export function Viewing() {
   return (
     <section
@@ -38,12 +57,29 @@ export function Viewing() {
               <div className="mt-10 space-y-6">
                 <div>
                   <p className="archival text-cream/50">Encanto Homes</p>
-                  <a
-                    href={`tel:${brand.phone}`}
-                    className="mt-3 inline-flex min-h-11 items-center text-base text-cream/85 transition-colors hover:text-cream"
-                  >
-                    {brand.phoneDisplay}
-                  </a>
+                  <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <a
+                      href={`tel:${brand.phone}`}
+                      className="inline-flex min-h-11 items-center text-base text-cream/85 transition-colors hover:text-cream"
+                    >
+                      {brand.phoneDisplay}
+                    </a>
+                    <div className="flex items-center gap-2">
+                      <a href={`tel:${brand.phone}`} aria-label="Call" title="Call" className={actionClass}>
+                        <PhoneIcon />
+                      </a>
+                      <a
+                        href={brand.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WhatsApp"
+                        title="WhatsApp"
+                        className={actionClass}
+                      >
+                        <WhatsAppIcon />
+                      </a>
+                    </div>
+                  </div>
                 </div>
 
                 <div>

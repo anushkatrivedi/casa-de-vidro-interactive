@@ -75,7 +75,7 @@ export function Record() {
               <PhoneIcon />
             </a>
             <a
-              href={`https://wa.me/${brand.whatsapp}`}
+              href={brand.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"

@@ -32,6 +32,8 @@ const PEEK_PERCENT = (100 - SLIDE_WIDTH_PERCENT) / 2;
 const TRACK_PREV_OFFSET = PEEK_PERCENT;
 const TRACK_CENTER_OFFSET = PEEK_PERCENT - SLIDE_WIDTH_PERCENT;
 const TRACK_NEXT_OFFSET = PEEK_PERCENT - SLIDE_WIDTH_PERCENT * 2;
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 4;
 
 export function useLightbox() {
   const ctx = useContext(LightboxContext);
@@ -99,6 +101,8 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
     width: number;
     height: number;
   } | null>(null);
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
 
   const dragRef = useRef<{
     x: number;
@@ -109,6 +113,15 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
     lastTime: number;
     vx: number;
   } | null>(null);
+  const panDragRef = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    panX: number;
+    panY: number;
+  } | null>(null);
+  const zoomRef = useRef(1);
+  const panRef = useRef({ x: 0, y: 0 });
   const navTargetRef = useRef<number | null>(null);
   const frameRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -127,6 +140,14 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
   }, [globalIndex]);
 
   useEffect(() => {
+    zoomRef.current = zoom;
+  }, [zoom]);
+
+  useEffect(() => {
+    panRef.current = pan;
+  }, [pan]);
+
+  useEffect(() => {
     navDirectionRef.current = navDirection;
   }, [navDirection]);
 
@@ -142,6 +163,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
     globalIndex !== null && globalIndex < maxIndex ? plates[globalIndex + 1] : null;
   const isOpen = globalIndex !== null;
   const activeIndex = globalIndex ?? 0;
+  const isZoomed = zoom > 1.01;
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -204,6 +226,43 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
     };
   }, [globalIndex, isOpen, measureImageFrame]);
 
+  const clampPan = useCallback((x: number, y: number, scale: number) => {
+    if (!imageFrame || scale <= 1) return { x: 0, y: 0 };
+    const maxX = (imageFrame.width * (scale - 1)) / 2;
+    const maxY = (imageFrame.height * (scale - 1)) / 2;
+    return {
+      x: Math.min(maxX, Math.max(-maxX, x)),
+      y: Math.min(maxY, Math.max(-maxY, y)),
+    };
+  }, [imageFrame]);
+
+  const resetZoom = useCallback(() => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+    panDragRef.current = null;
+  }, []);
+
+  const applyZoom = useCallback((nextZoom: number, point?: { x: number; y: number }) => {
+    const scale = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, nextZoom));
+    const frame = frameRef.current;
+    const prevScale = zoomRef.current;
+    const prevPan = panRef.current;
+    let nextPan = scale <= 1.01 ? { x: 0, y: 0 } : prevPan;
+
+    if (frame && point && imageFrame && scale > 1.01 && prevScale > 0) {
+      const rect = frame.getBoundingClientRect();
+      const localX = point.x - (rect.left + imageFrame.left + imageFrame.width / 2);
+      const localY = point.y - (rect.top + imageFrame.top + imageFrame.height / 2);
+      nextPan = {
+        x: localX - ((localX - prevPan.x) * scale) / prevScale,
+        y: localY - ((localY - prevPan.y) * scale) / prevScale,
+      };
+    }
+
+    setZoom(scale);
+    setPan(clampPan(nextPan.x, nextPan.y, scale));
+  }, [clampPan, imageFrame]);
+
   const openFromSection = useCallback(
     (sectionId: GallerySectionId, localIndex: number) => {
       prevFocusRef.current = document.activeElement as HTMLElement | null;
@@ -214,9 +273,10 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
       setNavDirection(null);
       setSnap(false);
       navTargetRef.current = null;
+      resetZoom();
       setGlobalIndex(getGlobalIndex(sectionId, localIndex));
     },
-    []
+    [resetZoom]
   );
 
   const close = useCallback(() => {
@@ -232,8 +292,9 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
     setNavDirection(null);
     setSnap(false);
     navTargetRef.current = null;
+    resetZoom();
     prevFocusRef.current?.focus({ preventScroll: true });
-  }, []);
+  }, [resetZoom]);
 
   const navigate = useCallback((dir: 1 | -1) => {
     const idx = globalIndexRef.current;
@@ -243,6 +304,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
 
     setDragging(false);
     setDragX(0);
+    resetZoom();
 
     if (reduceMotionRef.current) {
       setGlobalIndex(target);
@@ -251,13 +313,26 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
 
     navTargetRef.current = target;
     setNavDirection(dir);
-  }, []);
+  }, [resetZoom]);
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (navDirection !== null || snap) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     const target = e.target as HTMLElement | null;
     if (target?.closest("button")) return;
+
+    if (zoomRef.current > 1.01) {
+      panDragRef.current = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        panX: panRef.current.x,
+        panY: panRef.current.y,
+      };
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      return;
+    }
+
     dragRef.current = {
       x: e.clientX,
       y: e.clientY,
@@ -270,6 +345,15 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
   };
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const p = panDragRef.current;
+    if (p && p.id === e.pointerId) {
+      const dx = e.clientX - p.x;
+      const dy = e.clientY - p.y;
+      if (Math.abs(dx) > 2 || Math.abs(dy) > 2) suppressClickRef.current = true;
+      setPan(clampPan(p.panX + dx, p.panY + dy, zoomRef.current));
+      return;
+    }
+
     const d = dragRef.current;
     if (!d || d.id !== e.pointerId) return;
     const dx = e.clientX - d.x;
@@ -299,6 +383,15 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
   };
 
   const finishDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const p = panDragRef.current;
+    if (p && p.id === e.pointerId) {
+      panDragRef.current = null;
+      window.setTimeout(() => {
+        suppressClickRef.current = false;
+      }, 200);
+      return;
+    }
+
     const d = dragRef.current;
     if (!d || d.id !== e.pointerId) return;
     const dx = e.clientX - d.x;
@@ -328,6 +421,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
   };
 
   const cancelDrag = () => {
+    panDragRef.current = null;
     dragRef.current = null;
     setDragging(false);
     setDragX(0);
@@ -336,6 +430,11 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
   const onStageClick = (e: ReactMouseEvent<HTMLDivElement>) => {
     if (suppressClickRef.current) {
       suppressClickRef.current = false;
+      e.stopPropagation();
+      return;
+    }
+
+    if (zoomRef.current > 1.01) {
       e.stopPropagation();
       return;
     }
@@ -354,6 +453,27 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
     if (img === prevImg) navigate(-1);
     else if (img === nextImg) navigate(1);
     else if (img === currentImg) return;
+  };
+
+  const onStageDoubleClick = (e: ReactMouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null;
+    const img = target?.closest("img");
+    if (!(img instanceof HTMLImageElement)) return;
+    if (!isPointInsideImage(img, e.clientX, e.clientY)) return;
+    e.stopPropagation();
+    applyZoom(zoomRef.current > 1.01 ? 1 : 2.2, { x: e.clientX, y: e.clientY });
+  };
+
+  const onWheelZoom = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (!current) return;
+    const target = e.target as HTMLElement | null;
+    const img = target?.closest("img");
+    if (!(img instanceof HTMLImageElement)) return;
+    if (!isPointInsideImage(img, e.clientX, e.clientY)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const delta = -e.deltaY * (e.ctrlKey ? 0.02 : 0.0025);
+    applyZoom(zoomRef.current + delta, { x: e.clientX, y: e.clientY });
   };
 
   const onTrackTransitionEnd = (e: ReactTransitionEvent<HTMLDivElement>) => {
@@ -499,8 +619,12 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
             <figure ref={frameRef} className="relative flex h-full min-h-0 w-full flex-col">
               <div
                 ref={stageRef}
-                className="relative min-h-0 w-full flex-1 cursor-grab select-none overflow-hidden active:cursor-grabbing"
+                className={`relative min-h-0 w-full flex-1 select-none overflow-hidden ${
+                  isZoomed ? "cursor-grab active:cursor-grabbing" : "cursor-grab active:cursor-grabbing"
+                }`}
                 onClick={onStageClick}
+                onDoubleClick={onStageDoubleClick}
+                onWheel={onWheelZoom}
               >
                 <div
                   className="flex h-full w-full will-change-transform"
@@ -518,6 +642,15 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
                           className={`relative h-full w-full transition-opacity duration-300 ease-out ${
                             i === 1 ? "opacity-100" : "opacity-50"
                           }`}
+                          style={
+                            i === 1
+                              ? {
+                                  transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
+                                  transformOrigin: "center center",
+                                  transition: dragging || navDirection !== null ? "none" : "transform 180ms var(--ease-out-quart), opacity 300ms ease-out",
+                                }
+                              : undefined
+                          }
                         >
                           <ResponsiveImage
                             src={plate.src}

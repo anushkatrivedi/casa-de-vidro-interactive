@@ -368,7 +368,7 @@ export function PlateCarousel({
         </div>
 
         {showThumbnails && (
-          <div className="mt-5 flex flex-wrap items-center gap-3 px-5 sm:px-1">
+          <div className="mt-5 flex items-center gap-3 overflow-x-auto overscroll-x-contain px-5 pb-1 sm:px-1 [scrollbar-width:thin]">
             {plates.map((p, i) => (
               <button
                 key={p.id}
