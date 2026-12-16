@@ -32,14 +32,14 @@ const archivo = Archivo({
   display: "swap",
 });
 
-const siteUrl = "https://encantohomes.in/casa-de-vidro";
+const siteUrl = "https://www.encantohomes.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: `${brand.name} — An Architectural Record`,
   description: brand.tagline,
   alternates: {
-    canonical: "/",
+    canonical: "/casa-de-vidro/",
   },
 };
 

@@ -3,16 +3,20 @@ import path from "node:path";
 
 const outDir = path.resolve("out");
 const appDir = path.join(outDir, "casa-de-vidro");
+const legacyDir = path.join(outDir, "casa-de-vidro-interactive");
 const canonicalPath = "/casa-de-vidro/";
+const canonicalUrl = `https://www.encantohomes.in${canonicalPath}`;
+const redirectMarker = "<!-- casa-de-vidro-redirect -->";
 
 function redirectHtml(target) {
-  return `<!doctype html>
+  return `${redirectMarker}
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Casa de Vidro</title>
-    <link rel="canonical" href="${target}" />
+    <link rel="canonical" href="${canonicalUrl}" />
     <meta name="robots" content="noindex" />
     <meta http-equiv="refresh" content="0; url=${target}" />
     <script>location.replace(${JSON.stringify(target)} + location.search + location.hash);</script>
@@ -24,6 +28,10 @@ function redirectHtml(target) {
 `;
 }
 
+function isRedirect(filePath) {
+  return fs.readFileSync(filePath, "utf8").startsWith(redirectMarker);
+}
+
 function writeRedirect(dir, target) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), redirectHtml(target));
@@ -32,12 +40,27 @@ function writeRedirect(dir, target) {
 fs.mkdirSync(appDir, { recursive: true });
 
 for (const entry of fs.readdirSync(outDir)) {
-  if (entry === "casa-de-vidro" || entry === "casa-de-vidro-interactive" || entry === "CNAME") continue;
-  fs.renameSync(path.join(outDir, entry), path.join(appDir, entry));
+  const source = path.join(outDir, entry);
+
+  if (entry === "casa-de-vidro" || entry === "casa-de-vidro-interactive" || entry === "CNAME" || entry === ".nojekyll") {
+    continue;
+  }
+
+  if ((entry === "index.html" || entry === "404.html") && isRedirect(source)) {
+    continue;
+  }
+
+  fs.renameSync(source, path.join(appDir, entry));
+}
+
+if (!fs.existsSync(path.join(appDir, "index.html"))) {
+  throw new Error(`post-export: expected app at ${path.join(appDir, "index.html")}`);
 }
 
 writeRedirect(outDir, canonicalPath);
-writeRedirect(path.join(outDir, "casa-de-vidro-interactive"), canonicalPath);
-fs.writeFileSync(path.join(outDir, "CNAME"), "encantohomes.in\n");
+writeRedirect(legacyDir, canonicalPath);
+fs.writeFileSync(path.join(outDir, "404.html"), redirectHtml(canonicalPath));
+fs.writeFileSync(path.join(outDir, "CNAME"), "www.encantohomes.in\n");
+fs.writeFileSync(path.join(outDir, ".nojekyll"), "");
 
-console.log("post-export: moved app to /casa-de-vidro and added redirects/CNAME");
+console.log("post-export: moved app to /casa-de-vidro and added redirects, CNAME, and .nojekyll");
